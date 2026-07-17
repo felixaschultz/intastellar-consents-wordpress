@@ -3,7 +3,7 @@ if (! defined('ABSPATH')) exit;
 
 /** Main plugin bootstrap path (WordPress identifies the plugin by this file). */
 if (! defined('INTASTELLAR_CONSENTS_PLUGIN_FILE')) {
-    define('INTASTELLAR_CONSENTS_PLUGIN_FILE', dirname(__DIR__) . '/intastellar-gdpr-cookie-banner.php');
+    define('INTASTELLAR_CONSENTS_PLUGIN_FILE', dirname(__DIR__) . '/intastellar-consents.php');
 }
 
 /**
@@ -260,7 +260,7 @@ function intastellar_dashboard_widget_render()
     if (! function_exists('is_plugin_active')) {
         include_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
-    $main_file    = dirname(dirname(__FILE__)) . '/intastellar-gdpr-cookie-banner.php';
+    $main_file    = dirname(dirname(__FILE__)) . '/intastellar-consents.php';
     $privacy_set   = intastellar_has_valid_privacy_policy();
     $plugin_active = file_exists($main_file) && is_plugin_active(plugin_basename($main_file)) && $privacy_set;
     $allowed_a    = array('a' => array('href' => array(), 'target' => array(), 'rel' => array()));
@@ -411,7 +411,7 @@ function intastellar_dashboard_render()
     if (! function_exists('is_plugin_active')) {
         include_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
-    $main_file    = dirname(dirname(__FILE__)) . '/intastellar-gdpr-cookie-banner.php';
+    $main_file    = dirname(dirname(__FILE__)) . '/intastellar-consents.php';
     $privacy_set   = intastellar_has_valid_privacy_policy();
     $plugin_active = file_exists($main_file) && is_plugin_active(plugin_basename($main_file)) && $privacy_set;
 

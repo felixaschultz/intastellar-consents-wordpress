@@ -33,6 +33,9 @@ register_activation_hook(__FILE__, function () {
 });
 
 add_action('plugins_loaded', function () {
+    if (! function_exists('get_plugin_data')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
     $plugin_data = get_plugin_data(__FILE__);
     $plugin_version = $plugin_data['Version'];
     if (isset($_SERVER["REQUEST_URI"]) && !str_contains(sanitize_url(wp_unslash($_SERVER["REQUEST_URI"])), 'wp-admin')) {
