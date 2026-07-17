@@ -1,31 +1,28 @@
 {
-    "landingPage": "/wp-admin/post.php?post=5&action=edit",
-    "preferredVersions": {
-        "php": "7.4",
-        "wp": "5.9"
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/admin.php?page=intastellar-gdpr-cookie-banner",
+  "preferredVersions": {
+    "php": "8.0",
+    "wp": "latest"
+  },
+  "phpExtensionBundles": [
+    "kitchen-sink"
+  ],
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
     },
-    "phpExtensionBundles": [
-        "kitchen-sink"
-    ],
-    "steps": [
-        {
-            "step": "login",
-            "username": "admin",
-            "password": "password"
-        },
-        {
-            "step": "installPlugin",
-            "pluginZipFile": {
-                "resource": "wordpress.org\/plugins",
-                "slug": "intastellar-gdpr-cookie-banner"
-            },
-            "options": {
-                "activate": true
-            }
-        },
-        {
-            "step": "runPHP",
-            "code": "<?php require_once 'wordpress/wp-load.php'; wp_insert_post(array('post_title' => 'wp-load.php required for WP functionality', 'post_status' => 'publish')); ?>"
-        }
-    ]
+    {
+      "step": "installPlugin",
+      "pluginZipFile": {
+        "resource": "wordpress.org/plugins",
+        "slug": "intastellar-gdpr-cookie-banner"
+      },
+      "options": {
+        "activate": true
+      }
+    }
+  ]
 }
