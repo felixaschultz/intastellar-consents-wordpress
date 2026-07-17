@@ -1,6 +1,6 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "landingPage": "/wp-admin/admin.php?page=intastellar-gdpr-cookie-banner",
+  "landingPage": "/wp-admin/plugins.php",
   "preferredVersions": {
     "php": "8.0",
     "wp": "latest"
@@ -21,7 +21,7 @@
         "slug": "intastellar-gdpr-cookie-banner"
       },
       "options": {
-        "activate": true
+        "activate": false
       }
     }
   ]
