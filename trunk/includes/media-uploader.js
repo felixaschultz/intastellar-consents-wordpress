@@ -1,48 +1,43 @@
-jQuery(document).ready(function ($) {
-    console.log('Media uploader script loaded');
-
+jQuery(function ($) {
     var mediaUploader;
+    var labels = window.intastellarMediaUploader || { title: "Choose Logo", button: "Choose Logo" };
 
-    $('#intastellarCustomIconButton').click(function (e) {
+    function setLogo(url) {
+        $("#intastellarCustomIcon_id").val(url);
+        $("#intastellarCustomIconPreview").attr("src", url).prop("hidden", !url);
+        $("#intastellarBrandingPreviewPlaceholder").prop("hidden", !!url);
+        $("#intastellarCustomIconRemove").prop("hidden", !url);
+    }
+
+    $("#intastellarCustomIconButton").on("click", function (e) {
         e.preventDefault();
-        console.log('Custom Icon Button clicked');
 
         if (mediaUploader) {
-            console.log('Reusing existing media uploader instance');
             mediaUploader.open();
             return;
         }
 
-        console.log('Creating new media uploader instance');
-        mediaUploader = wp.media.frames.file_frame = wp.media({
-            title: 'Choose Logo',
+        mediaUploader = wp.media({
+            title: labels.title,
             button: {
-                text: 'Choose Logo'
+                text: labels.button
+            },
+            library: {
+                type: "image"
             },
             multiple: false
         });
 
-        mediaUploader.on('open', function () {
-            console.log('Media uploader opened');
-        });
-
-        mediaUploader.on('close', function () {
-            console.log('Media uploader closed');
-        });
-
-        mediaUploader.on('error', function (err) {
-            console.error('Media uploader error:', err);
+        mediaUploader.on("select", function () {
+            var attachment = mediaUploader.state().get("selection").first().toJSON();
+            setLogo(attachment.url);
         });
 
         mediaUploader.open();
+    });
 
-        mediaUploader.on('select', function () {
-            console.log('Media selected');
-            var attachment = mediaUploader.state().get('selection').first().toJSON();
-            console.log('Selected attachment:', attachment);
-            $('#intastellarCustomIcon_id').val(attachment.url);
-            $('#intastellarCustomIconPreview').attr('src', attachment.url).show();
-            $('#intastellarBrandingPreviewPlaceholder').hide();
-        });
+    $("#intastellarCustomIconRemove").on("click", function (e) {
+        e.preventDefault();
+        setLogo("");
     });
 });

@@ -4,7 +4,7 @@
  * Plugin Name: Intastellar Consents – GDPR Cookie Banner & Google Consent Mode
  * Plugin URI: https://www.intastellarsolutions.com/solutions/cookie-consents
  * Description: Free GDPR, CCPA, LGPD, POPIA cookie banner for WordPress. Automatically block tracking scripts and support Google Consent Mode.
- * Version: 3.7.2
+ * Version: 3.8.0
  * Author: Intastellar Solutions, International
  * Author URI: https://www.intastellarsolutions.com
  * License: GPL2
@@ -43,6 +43,12 @@ add_action('plugins_loaded', function () {
     }
     include_once plugin_dir_path(__FILE__) . 'includes/int-functions.php';
     include_once plugin_dir_path(__FILE__) . 'includes/intastellar-cookie-table.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-ab-testing.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-secrets.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-account.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-billing.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-consent-log.php';
+    include_once plugin_dir_path(__FILE__) . 'includes/intastellar-woocommerce.php';
 }, 1);
 
 add_action('init', function () {

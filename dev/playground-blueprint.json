@@ -1,0 +1,20 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/admin.php?page=intastellar-gdpr-cookie-banner",
+  "login": true,
+  "steps": [
+    {
+      "step": "activatePlugin",
+      "pluginPath": "intastellar-gdpr-cookie-banner/intastellar-consents.php"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "intastellarPrivacyLink": "https://example.com/privacy-policy",
+        "intastellarCookieBannerColor": "#c09f53",
+        "intastellarCCPA": "keepme",
+        "intastellar_plugin_activated_at": 9999999999
+      }
+    }
+  ]
+}

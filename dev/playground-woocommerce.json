@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/admin.php?page=intastellar-gdpr-cookie-banner",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "intastellar-gdpr-cookie-banner/intastellar-consents.php"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "intastellarPrivacyLink": "https://example.com/privacy-policy",
+        "intastellarCookieBannerColor": "#c09f53",
+        "intastellar_plugin_activated_at": 9999999999,
+        "woocommerce_coming_soon": "no",
+        "woocommerce_feature_order_attribution_enabled": "yes",
+        "woocommerce_onboarding_profile": { "skipped": true },
+        "woocommerce_task_list_hidden": "yes",
+        "woocommerce_currency": "EUR",
+        "woocommerce_default_country": "DK"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; $product = new WC_Product_Simple(); $product->set_name('Consent test product'); $product->set_regular_price('9.99'); $product->set_status('publish'); $product->save();"
+    }
+  ]
+}

@@ -1,0 +1,1358 @@
+# French translation for Intastellar Consents Solutions
+# Copyright (C) 2025 Intastellar Consents Solutions
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Intastellar Consents 3.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/intastellar-gdpr-cookie-banner\n"
+"POT-Creation-Date: 2026-12-05 15:41+0100\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Manual\n"
+"X-Domain: intastellar-gdpr-cookie-banner\n"
+
+#: includes/int-functions.php:63
+msgid "Classic"
+msgstr "Classique"
+
+#: includes/int-functions.php:64
+msgid "Centered card in your brand color with your logo, over a dimmed page."
+msgstr "Carte centrée aux couleurs de votre marque avec votre logo, sur une page assombrie."
+
+#: includes/int-functions.php:67
+msgid "Banner"
+msgstr "Bannière"
+
+#: includes/int-functions.php:68
+msgid "Full-width bottom bar with the buttons in a white column."
+msgstr "Barre pleine largeur en bas de page, avec les boutons dans une colonne blanche."
+
+#: includes/int-functions.php:71
+msgid "Banner V2"
+msgstr "Bannière V2"
+
+#: includes/int-functions.php:72
+msgid "Floating card with your logo, buttons and category toggles."
+msgstr "Carte flottante avec votre logo, les boutons et les interrupteurs de catégories."
+
+#: includes/int-functions.php:75
+msgid "Nova"
+msgstr "Nova"
+
+#: includes/int-functions.php:76
+msgid "Floating dark card with a bold, modern look."
+msgstr "Carte sombre flottante au style moderne et affirmé."
+
+#: includes/int-functions.php:77 includes/int-functions.php:82
+msgid "New"
+msgstr "Nouveau"
+
+#: includes/int-functions.php:80
+msgid "Premium"
+msgstr "Premium"
+
+#: includes/int-functions.php:81
+msgid "Centered dialog with tinted brand colors."
+msgstr "Boîte de dialogue centrée aux couleurs nuancées de votre marque."
+
+#: includes/int-functions.php:311
+msgid "Successful activation. Please add your privacy policy."
+msgstr "Activation réussie. Veuillez ajouter votre politique de confidentialité."
+
+#: includes/int-functions.php:349 includes/int-functions.php:373
+msgid "View your site"
+msgstr "Voir votre site"
+
+#. translators: %s: link to the front-end of the site
+#: includes/int-functions.php:357
+#, php-format
+msgid "Your site is now GDPR compliant. %s to see the banner."
+msgstr "Votre site est désormais conforme au RGPD. %s pour voir la bannière."
+
+#. translators: %s: link to the front-end of the site
+#: includes/int-functions.php:381
+msgid "Consent setup complete. Banner is active on the front-end."
+msgstr "Configuration du consentement terminée. La bannière est active sur le site."
+
+#: includes/int-functions.php:445 includes/int-functions.php:571
+#: includes/int-functions.php:941
+msgid "Danish"
+msgstr "Danois"
+
+#: includes/int-functions.php:446 includes/int-functions.php:572
+#: includes/int-functions.php:942
+msgid "Dutch"
+msgstr "Néerlandais"
+
+#: includes/int-functions.php:447 includes/int-functions.php:573
+#: includes/int-functions.php:943
+msgid "English"
+msgstr "Anglais"
+
+#: includes/int-functions.php:448 includes/int-functions.php:574
+#: includes/int-functions.php:945
+msgid "Finnish"
+msgstr "Finnois"
+
+#: includes/int-functions.php:449 includes/int-functions.php:575
+#: includes/int-functions.php:944
+msgid "French"
+msgstr "Français"
+
+#: includes/int-functions.php:450 includes/int-functions.php:576
+#: includes/int-functions.php:946
+msgid "German"
+msgstr "Allemand"
+
+#: includes/int-functions.php:451 includes/int-functions.php:577
+#: includes/int-functions.php:947
+msgid "Italian"
+msgstr "Italien"
+
+#: includes/int-functions.php:452 includes/int-functions.php:578
+#: includes/int-functions.php:948
+msgid "Norwegian"
+msgstr "Norvégien"
+
+#: includes/int-functions.php:453 includes/int-functions.php:579
+#: includes/int-functions.php:949
+msgid "Russian"
+msgstr "Russe"
+
+#: includes/int-functions.php:454 includes/int-functions.php:580
+#: includes/int-functions.php:950
+msgid "Spanish"
+msgstr "Espagnol"
+
+#: includes/int-functions.php:455 includes/int-functions.php:581
+#: includes/int-functions.php:951
+msgid "Swedish"
+msgstr "Suédois"
+
+#: includes/int-functions.php:461 includes/int-functions.php:616
+msgid "auto"
+msgstr "auto"
+
+#: includes/int-functions.php:468 includes/int-functions.php:682
+msgid "Set"
+msgstr "Défini"
+
+#: includes/int-functions.php:468 includes/int-functions.php:682
+msgid "Missing"
+msgstr "Manquant"
+
+#: includes/int-functions.php:471 includes/int-functions.php:1205
+msgid "Privacy policy link"
+msgstr "Lien vers la politique de confidentialité"
+
+#: includes/int-functions.php:474 includes/int-functions.php:634
+msgid "Active"
+msgstr "Active"
+
+#: includes/int-functions.php:474 includes/int-functions.php:634
+msgid "Inactive"
+msgstr "Inactive"
+
+#: includes/int-functions.php:477 includes/int-functions.php:637
+msgid "Banner Status"
+msgstr "Statut de la bannière"
+
+#: includes/int-functions.php:484 includes/int-functions.php:643
+msgid "Detected domain"
+msgstr "Domaine détecté"
+
+#: includes/int-functions.php:492
+msgid "Domain mismatch detected"
+msgstr "Domaine non concordant"
+
+#: includes/int-functions.php:494
+msgid "Banner may not load or consent may be invalid."
+msgstr "La bannière risque de ne pas se charger ou le consentement d'être invalide."
+
+#: includes/int-functions.php:497
+msgid "Domain match: OK"
+msgstr "Domaine concordant : OK"
+
+#: includes/int-functions.php:502
+msgid "Consent signal: Google Consent Mode v2 (Active)"
+msgstr "Signal de consentement : Google Consent Mode v2 (actif)"
+
+#: includes/int-functions.php:506
+msgid "Configured domain:"
+msgstr "Domaine configuré :"
+
+#: includes/int-functions.php:507
+msgid "CMPs quietly fail when domains mismatch."
+msgstr "Les CMP échouent silencieusement lorsque les domaines ne concordent pas."
+
+#: includes/int-functions.php:508
+msgid "This matters in the EU more than people admit."
+msgstr "Dans l'UE, c'est plus important qu'on ne l'admet."
+
+#: includes/int-functions.php:509
+msgid "Banner language:"
+msgstr "Langue de la bannière :"
+
+#: includes/int-functions.php:509
+msgid "Site language:"
+msgstr "Langue du site :"
+
+#: includes/int-functions.php:513
+msgid "Update the configured domain in Settings. Regulators treat domain mismatches as a serious compliance issue."
+msgstr "Mettez à jour le domaine configuré dans les réglages. Les autorités considèrent une non-concordance de domaine comme un problème de conformité sérieux."
+
+#: includes/int-functions.php:516
+msgid "Banner and site language differ — consider matching them for EU compliance."
+msgstr "La langue de la bannière et celle du site diffèrent — pensez à les harmoniser pour la conformité européenne."
+
+#: includes/int-functions.php:523
+msgid "Add a privacy policy URL in the Privacy tab to improve compliance."
+msgstr "Ajoutez l'URL de votre politique de confidentialité dans l'onglet Confidentialité pour améliorer la conformité."
+
+#: includes/int-functions.php:527
+msgid "Open plugin settings"
+msgstr "Ouvrir les réglages de l'extension"
+
+#: includes/int-functions.php:529
+msgid "Add privacy link"
+msgstr "Ajouter le lien de confidentialité"
+
+#: includes/int-functions.php:534
+msgid "Documentation"
+msgstr "Documentation"
+
+#: includes/int-functions.php:536
+msgid "Intastellar Solutions"
+msgstr "Intastellar Solutions"
+
+#: includes/int-functions.php:582 includes/int-functions.php:952
+msgid "Japanese"
+msgstr "Japonais"
+
+#: includes/int-functions.php:653 includes/int-functions.php:852
+#: includes/int-functions.php:1245
+#: includes/intastellarGDPRAdminPanelHeader.php:10
+msgid "Branding"
+msgstr "Image de marque"
+
+#: includes/int-functions.php:659 includes/int-functions.php:1271
+msgid "No logo"
+msgstr "Aucun logo"
+
+#: includes/int-functions.php:662
+msgid "Configure branding"
+msgstr "Configurer l'image de marque"
+
+#: includes/int-functions.php:667 includes/int-functions.php:1111
+msgid "Language"
+msgstr "Langue"
+
+#: includes/int-functions.php:669
+msgid "Change language"
+msgstr "Changer de langue"
+
+#: includes/int-functions.php:676 includes/int-functions.php:1056
+#: includes/int-functions.php:1060 includes/intastellar-ab-testing.php:498
+msgid "Banner template"
+msgstr "Modèle de bannière"
+
+#: includes/int-functions.php:678
+msgid "Template, placement, domain"
+msgstr "Modèle, position, domaine"
+
+#: includes/int-functions.php:685
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+#: includes/int-functions.php:687
+msgid "Configure privacy"
+msgstr "Configurer la confidentialité"
+
+#: includes/int-functions.php:704
+msgid "Consent Status"
+msgstr "État du consentement"
+
+#: includes/int-functions.php:823
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+#: includes/int-functions.php:839
+msgid "Choose Logo"
+msgstr "Choisir un logo"
+
+#: includes/int-functions.php:840
+msgid "Use this logo"
+msgstr "Utiliser ce logo"
+
+#: includes/int-functions.php:851 includes/int-functions.php:1174
+#: includes/intastellarGDPRAdminPanelHeader.php:9
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: includes/int-functions.php:853 includes/int-functions.php:1047
+#: includes/intastellarGDPRAdminPanelHeader.php:11
+msgid "Banner Settings"
+msgstr "Réglages de la bannière"
+
+#: includes/int-functions.php:854 includes/int-functions.php:1197
+#: includes/intastellarGDPRAdminPanelHeader.php:12
+msgid "Privacy Policy"
+msgstr "Politique de confidentialité"
+
+#: includes/int-functions.php:855 includes/intastellar-ab-testing.php:380
+#: includes/intastellarGDPRAdminPanelHeader.php:13
+msgid "A/B Testing"
+msgstr "Tests A/B"
+
+#: includes/int-functions.php:856 includes/intastellar-consent-log.php:357
+#: includes/intastellarGDPRAdminPanelHeader.php:14
+msgid "Consent log"
+msgstr "Journal des consentements"
+
+#: includes/int-functions.php:857
+#: includes/intastellarGDPRAdminPanelHeader.php:15
+msgid "Account"
+msgstr "Compte"
+
+#: includes/int-functions.php:858 includes/int-functions.php:1314
+#: includes/intastellarGDPRAdminPanelHeader.php:16
+msgid "Help"
+msgstr "Aide"
+
+#: includes/int-functions.php:940
+msgid "Auto detect"
+msgstr "Détection automatique"
+
+#: includes/int-functions.php:953
+msgid "Korean"
+msgstr "Coréen"
+
+#: includes/int-functions.php:1011
+msgid "Changes apply to your live banner after saving."
+msgstr "Les modifications s'appliquent à votre bannière en ligne après l'enregistrement."
+
+#: includes/int-functions.php:1012 includes/intastellar-ab-testing.php:547
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: includes/int-functions.php:1031
+msgid "Need more control? Read the documentation:"
+msgstr "Besoin de plus de contrôle ? Consultez la documentation :"
+
+#: includes/int-functions.php:1032 includes/intastellar-account.php:648
+msgid "Intastellar Consents for WordPress"
+msgstr "Intastellar Consents pour WordPress"
+
+#: includes/int-functions.php:1048
+msgid "Choose how your consent banner looks and behaves for visitors."
+msgstr "Choisissez l'apparence et le comportement de votre bannière de consentement pour les visiteurs."
+
+#: includes/int-functions.php:1057
+msgid "Previews use your brand color. The live banner adapts to the visitor's screen size."
+msgstr "Les aperçus utilisent la couleur de votre marque. La bannière réelle s'adapte à la taille d'écran du visiteur."
+
+#: includes/int-functions.php:1088
+msgid "Nova card color"
+msgstr "Couleur de la carte Nova"
+
+#: includes/int-functions.php:1091
+msgid "Nova card color hex value"
+msgstr "Valeur hexadécimale de la couleur de la carte Nova"
+
+#: includes/int-functions.php:1093
+msgid "Background of the Nova card. Text color switches automatically for contrast."
+msgstr "Arrière-plan de la carte Nova. La couleur du texte s'ajuste automatiquement pour garantir le contraste."
+
+#: includes/int-functions.php:1099
+msgid "Behavior"
+msgstr "Comportement"
+
+#: includes/int-functions.php:1103 includes/intastellar-ab-testing.php:506
+msgid "Placement"
+msgstr "Position"
+
+#: includes/int-functions.php:1105 includes/intastellar-ab-testing.php:346
+#: includes/intastellar-ab-testing.php:508
+msgid "Left"
+msgstr "Gauche"
+
+#: includes/int-functions.php:1106 includes/intastellar-ab-testing.php:346
+#: includes/intastellar-ab-testing.php:509
+msgid "Right"
+msgstr "Droite"
+
+#: includes/int-functions.php:1120
+msgid "Main domain"
+msgstr "Domaine principal"
+
+#: includes/int-functions.php:1125 includes/intastellar-ab-testing.php:513
+msgid "Display cookie notice text"
+msgstr "Afficher le texte d'information sur les cookies"
+
+#: includes/int-functions.php:1129 includes/intastellar-ab-testing.php:517
+msgid "Yes"
+msgstr "Oui"
+
+#: includes/int-functions.php:1133 includes/intastellar-ab-testing.php:521
+msgid "No"
+msgstr "Non"
+
+#: includes/int-functions.php:1142
+msgid "Strictly Necessary Cookies"
+msgstr "Cookies strictement nécessaires"
+
+#: includes/int-functions.php:1143
+msgid "These cookies are always set and cannot be disabled because they are required for core functionality. Comma-separated or one per line."
+msgstr "Ces cookies sont toujours déposés et ne peuvent pas être désactivés, car ils sont indispensables au fonctionnement de base. Séparés par des virgules ou un par ligne."
+
+#: includes/int-functions.php:1175
+msgid "An overview of your consent banner and compliance setup."
+msgstr "Une vue d'ensemble de votre bannière de consentement et de votre configuration de conformité."
+
+#: includes/int-functions.php:1198
+msgid "The banner only appears once a valid privacy policy URL is set."
+msgstr "La bannière n'apparaît qu'une fois une URL de politique de confidentialité valide définie."
+
+#: includes/int-functions.php:1208
+msgid "URL to your Privacy Policy page"
+msgstr "URL de votre page de politique de confidentialité"
+
+#: includes/int-functions.php:1210
+msgid "This doesn't look like a privacy or cookie policy URL. Double-check the link."
+msgstr "Cela ne ressemble pas à l'URL d'une politique de confidentialité ou de cookies. Vérifiez le lien."
+
+#: includes/int-functions.php:1214
+msgid "Open in new window"
+msgstr "Ouvrir dans une nouvelle fenêtre"
+
+#: includes/int-functions.php:1225
+msgid "Cookie Disclosure Table"
+msgstr "Tableau de déclaration des cookies"
+
+#: includes/int-functions.php:1226
+msgid "Paste this shortcode into your privacy policy page to display a live cookie table for your domain."
+msgstr "Collez ce shortcode dans votre page de politique de confidentialité pour afficher un tableau des cookies à jour pour votre domaine."
+
+#: includes/int-functions.php:1229
+msgid "Cookie table shortcode"
+msgstr "Shortcode du tableau des cookies"
+
+#: includes/int-functions.php:1230
+msgid "Copied!"
+msgstr "Copié !"
+
+#: includes/int-functions.php:1230
+msgid "Copy shortcode"
+msgstr "Copier le shortcode"
+
+#: includes/int-functions.php:1246
+msgid "Make the banner feel like part of your site."
+msgstr "Faites de la bannière une partie intégrante de votre site."
+
+#: includes/int-functions.php:1254
+msgid "Company name"
+msgstr "Nom de l'entreprise"
+
+#: includes/int-functions.php:1255
+msgid "Your company name"
+msgstr "Le nom de votre entreprise"
+
+#: includes/int-functions.php:1259
+msgid "Brand color"
+msgstr "Couleur de la marque"
+
+#: includes/int-functions.php:1262
+msgid "Brand color hex value"
+msgstr "Valeur hexadécimale de la couleur de la marque"
+
+#: includes/int-functions.php:1267
+msgid "Company logo"
+msgstr "Logo de l'entreprise"
+
+#: includes/int-functions.php:1274
+msgid "Select or Upload Logo"
+msgstr "Sélectionner ou téléverser un logo"
+
+#: includes/int-functions.php:1275
+msgid "Remove"
+msgstr "Supprimer"
+
+#: includes/int-functions.php:1276
+msgid "Recommended: max-width 200px, min-width 100px for near-square logos."
+msgstr "Recommandé : largeur max. 200px, largeur min. 100px pour des logos quasi carrés."
+
+#: includes/int-functions.php:1298
+msgid "Official Documentation"
+msgstr "Documentation officielle"
+
+#: includes/int-functions.php:1299
+msgid "Setup guides, script blocking and Google Consent Mode."
+msgstr "Guides d'installation, blocage des scripts et Google Consent Mode."
+
+#: includes/int-functions.php:1303
+msgid "Official FAQs"
+msgstr "FAQ officielles"
+
+#: includes/int-functions.php:1304
+msgid "Answers to the most common questions."
+msgstr "Réponses aux questions les plus fréquentes."
+
+#: includes/int-functions.php:1308
+#: includes/intastellarGDPRAdminPanelHeader.php:37
+msgid "Send Feedback"
+msgstr "Envoyer un commentaire"
+
+#: includes/int-functions.php:1309
+msgid "Report a bug or suggest a feature."
+msgstr "Signalez un bug ou proposez une fonctionnalité."
+
+#: includes/int-functions.php:1315
+msgid "Documentation and FAQs to help you get started:"
+msgstr "Documentation et FAQ pour bien démarrer :"
+
+#: includes/int-functions.php:1323
+msgid "Open"
+msgstr "Ouvrir"
+
+#: includes/intastellar-ab-testing.php:234 includes/intastellar-account.php:511
+#: includes/intastellar-account.php:542 includes/intastellar-billing.php:340
+#: includes/intastellar-consent-log.php:287
+msgid "You are not allowed to change these settings."
+msgstr "Vous n'êtes pas autorisé à modifier ces réglages."
+
+#. translators: %s: plan name, e.g. Starter
+#: includes/intastellar-ab-testing.php:307
+#, php-format
+msgid "A/B testing is included from the %s plan"
+msgstr "Les tests A/B sont inclus à partir de l’offre %s"
+
+#: includes/intastellar-ab-testing.php:313
+msgid "Sign in with your Intastellar account to check your plan and run A/B tests on your banner."
+msgstr "Connectez-vous avec votre compte Intastellar pour vérifier votre offre et lancer des tests A/B sur votre bannière."
+
+#. translators: 1: current plan name, e.g. Free; 2: plan name that includes A/B testing, e.g. Starter
+#: includes/intastellar-ab-testing.php:317
+#, php-format
+msgid "Your organisation is on the %1$s plan. Upgrade to %2$s or higher to test banner variants against each other and see which one gets more consent."
+msgstr "Votre organisation utilise l’offre %1$s. Passez à %2$s ou plus pour tester des variantes de bannière entre elles et voir laquelle obtient le plus de consentements."
+
+#: includes/intastellar-ab-testing.php:324
+#: includes/intastellar-consent-log.php:609
+msgid "Your cookie banner keeps working on every plan, including Free."
+msgstr "Votre bannière de cookies continue de fonctionner avec toutes les offres, y compris l’offre gratuite."
+
+#: includes/intastellar-ab-testing.php:327
+#: includes/intastellar-consent-log.php:388
+msgid "Go to Account"
+msgstr "Aller au compte"
+
+#: includes/intastellar-ab-testing.php:329 includes/intastellar-account.php:797
+#: includes/intastellar-consent-log.php:611
+msgid "Upgrade"
+msgstr "Passer à l’offre supérieure"
+
+#: includes/intastellar-ab-testing.php:347
+msgid "Notice text shown"
+msgstr "Texte d'information affiché"
+
+#: includes/intastellar-ab-testing.php:347
+msgid "Notice text hidden"
+msgstr "Texte d'information masqué"
+
+#: includes/intastellar-ab-testing.php:371
+msgid "A/B test started. New visitors are now split between both variants."
+msgstr "Test A/B démarré. Les nouveaux visiteurs sont désormais répartis entre les deux variantes."
+
+#: includes/intastellar-ab-testing.php:372
+msgid "A/B test settings saved."
+msgstr "Réglages du test A/B enregistrés."
+
+#: includes/intastellar-ab-testing.php:373
+msgid "A/B test stopped. All visitors see variant A again."
+msgstr "Test A/B arrêté. Tous les visiteurs voient de nouveau la variante A."
+
+#: includes/intastellar-ab-testing.php:374
+msgid "Results reset."
+msgstr "Résultats réinitialisés."
+
+#: includes/intastellar-ab-testing.php:375
+msgid "Variant B is now your banner for all visitors. The test has been stopped."
+msgstr "La variante B est désormais votre bannière pour tous les visiteurs. Le test a été arrêté."
+
+#: includes/intastellar-ab-testing.php:381
+msgid "Test different banner variants to optimize consent rates and user experience."
+msgstr "Testez différentes variantes de bannière pour optimiser les taux de consentement et l'expérience utilisateur."
+
+#: includes/intastellar-ab-testing.php:397
+msgid "Results"
+msgstr "Résultats"
+
+#. translators: %s: date the test started
+#: includes/intastellar-ab-testing.php:403
+#, php-format
+msgid "Running since %s. Counts are per visitor session."
+msgstr "En cours depuis le %s. Comptage par session de visite."
+
+#: includes/intastellar-ab-testing.php:407
+msgid "The test is stopped. These are the results from the last run."
+msgstr "Le test est arrêté. Voici les résultats de la dernière exécution."
+
+#: includes/intastellar-ab-testing.php:409
+msgid "No test has run yet. Set up variant B below and start the test."
+msgstr "Aucun test n'a encore été lancé. Configurez la variante B ci-dessous et démarrez le test."
+
+#: includes/intastellar-ab-testing.php:414
+msgid "Running"
+msgstr "En cours"
+
+#: includes/intastellar-ab-testing.php:414
+msgid "Not running"
+msgstr "Arrêté"
+
+#: includes/intastellar-ab-testing.php:421
+msgid "Variant"
+msgstr "Variante"
+
+#: includes/intastellar-ab-testing.php:422
+msgid "Banner shown"
+msgstr "Bannière affichée"
+
+#: includes/intastellar-ab-testing.php:423
+#: includes/intastellar-consent-log.php:256
+msgid "Accepted all"
+msgstr "Tout accepté"
+
+#: includes/intastellar-ab-testing.php:424
+#: includes/intastellar-consent-log.php:257
+msgid "Declined all"
+msgstr "Tout refusé"
+
+#: includes/intastellar-ab-testing.php:425
+#: includes/intastellar-consent-log.php:258
+msgid "Custom choice"
+msgstr "Choix personnalisé"
+
+#: includes/intastellar-ab-testing.php:426
+msgid "Accept rate"
+msgstr "Taux d'acceptation"
+
+#. translators: %d: minimum number of sessions per variant
+#: includes/intastellar-ab-testing.php:454
+#, php-format
+msgid "Collecting data. A verdict appears once each variant has been shown at least %d times."
+msgstr "Collecte des données en cours. Un verdict s'affiche dès que chaque variante a été vue au moins %d fois."
+
+#: includes/intastellar-ab-testing.php:458
+msgid "Both variants perform the same so far."
+msgstr "Les deux variantes obtiennent pour l'instant les mêmes résultats."
+
+#. translators: 1: leading variant (A or B), 2: difference in percentage points, 3: statistical confidence percentage
+#: includes/intastellar-ab-testing.php:463
+#, php-format
+msgid "Variant %1$s is ahead by %2$s percentage points (%3$s confidence)."
+msgstr "La variante %1$s est en tête de %2$s points de pourcentage (confiance de %3$s)."
+
+#: includes/intastellar-ab-testing.php:469
+msgid "Keep the test running until confidence reaches 95% before deciding."
+msgstr "Laissez le test tourner jusqu'à atteindre 95 % de confiance avant de décider."
+
+#: includes/intastellar-ab-testing.php:482
+msgid "Variants"
+msgstr "Variantes"
+
+#: includes/intastellar-ab-testing.php:483
+msgid "Variant A is your current banner from Banner Settings. Variant B is what you test against it. Changing variant B restarts the test and resets the results."
+msgstr "La variante A est votre bannière actuelle, définie dans les réglages de la bannière. La variante B est celle que vous testez face à elle. Modifier la variante B redémarre le test et réinitialise les résultats."
+
+#: includes/intastellar-ab-testing.php:489
+msgid "Control"
+msgstr "Contrôle"
+
+#: includes/intastellar-ab-testing.php:491
+msgid "Edit in Banner Settings"
+msgstr "Modifier dans les réglages de la bannière"
+
+#: includes/intastellar-ab-testing.php:530
+msgid "Traffic split"
+msgstr "Répartition du trafic"
+
+#: includes/intastellar-ab-testing.php:536
+msgid "Share of new visitor sessions that see each variant. Visitors keep their variant for the whole session."
+msgstr "Part des nouvelles sessions qui voient chaque variante. Les visiteurs conservent leur variante pendant toute la session."
+
+#: includes/intastellar-ab-testing.php:541
+msgid "Results are anonymous counts per session. No cookies or personal data are stored."
+msgstr "Les résultats sont des comptages anonymes par session. Aucun cookie ni aucune donnée personnelle n'est enregistré."
+
+#: includes/intastellar-ab-testing.php:544
+msgid "Reset all results for this test?"
+msgstr "Réinitialiser tous les résultats de ce test ?"
+
+#: includes/intastellar-ab-testing.php:544
+msgid "Reset results"
+msgstr "Réinitialiser les résultats"
+
+#: includes/intastellar-ab-testing.php:545
+msgid "Stop test"
+msgstr "Arrêter le test"
+
+#: includes/intastellar-ab-testing.php:546
+msgid "Make variant B your banner for all visitors and stop the test?"
+msgstr "Faire de la variante B la bannière de tous les visiteurs et arrêter le test ?"
+
+#: includes/intastellar-ab-testing.php:546
+#: includes/intastellar-ab-testing.php:550
+msgid "Apply variant B"
+msgstr "Appliquer la variante B"
+
+#: includes/intastellar-ab-testing.php:550
+msgid "Make variant B your banner for all visitors?"
+msgstr "Faire de la variante B la bannière de tous les visiteurs ?"
+
+#: includes/intastellar-ab-testing.php:552
+msgid "Start test"
+msgstr "Démarrer le test"
+
+#: includes/intastellar-ab-testing.php:558
+msgid "Using a page cache? Clear it after starting or stopping a test so visitors get the new banner configuration."
+msgstr "Vous utilisez un cache de pages ? Videz-le après avoir démarré ou arrêté un test pour que les visiteurs reçoivent la nouvelle configuration de la bannière."
+
+#: includes/intastellar-account.php:58
+msgid "Consent records"
+msgstr "Registres de consentement"
+
+#: includes/intastellar-account.php:59
+msgid "Proof of every consent decision, stored by Intastellar and exportable as CSV."
+msgstr "Preuve de chaque décision de consentement, conservée par Intastellar et exportable en CSV."
+
+#: includes/intastellar-account.php:62
+msgid "Scheduled cookie scans"
+msgstr "Analyses de cookies planifiées"
+
+#: includes/intastellar-account.php:63
+msgid "Automatic scans that categorize new cookies and alert you when they appear."
+msgstr "Des analyses automatiques qui classent les nouveaux cookies et vous alertent dès qu’ils apparaissent."
+
+#: includes/intastellar-account.php:66
+msgid "Consent analytics"
+msgstr "Statistiques de consentement"
+
+#: includes/intastellar-account.php:67
+msgid "Opt-in rates over time, by country and device."
+msgstr "Taux d’acceptation dans le temps, par pays et par appareil."
+
+#: includes/intastellar-account.php:70
+msgid "A/B testing"
+msgstr "Tests A/B"
+
+#: includes/intastellar-account.php:71
+msgid "Test two banner variants against each other and see which one gets more consent."
+msgstr "Testez deux variantes de bannière l’une contre l’autre et voyez laquelle obtient le plus de consentements."
+
+#: includes/intastellar-account.php:74
+msgid "Multiple domains"
+msgstr "Plusieurs domaines"
+
+#: includes/intastellar-account.php:75
+msgid "Manage the banners of several websites from one account."
+msgstr "Gérez les bannières de plusieurs sites depuis un seul compte."
+
+#: includes/intastellar-account.php:104 includes/intastellar-account.php:269
+#: includes/intastellar-billing.php:315
+msgid "Free"
+msgstr "Gratuit"
+
+#: includes/intastellar-account.php:283
+msgid "Your Intastellar sign-in has expired. Please sign in again."
+msgstr "Votre connexion Intastellar a expiré. Veuillez vous reconnecter."
+
+#: includes/intastellar-account.php:284
+msgid "This domain is already connected to another Intastellar account."
+msgstr "Ce domaine est déjà relié à un autre compte Intastellar."
+
+#: includes/intastellar-account.php:285
+msgid "The connection was removed in your Intastellar account. Connect the site again to restore it."
+msgstr "La connexion a été supprimée dans votre compte Intastellar. Reliez à nouveau le site pour la rétablir."
+
+#: includes/intastellar-account.php:287
+#: includes/intastellar-consent-log.php:126
+msgid "Intastellar could not be reached. Please try again in a moment."
+msgstr "Impossible de joindre Intastellar. Veuillez réessayer dans un instant."
+
+#: includes/intastellar-account.php:585
+msgid "Connecting your site…"
+msgstr "Connexion de votre site…"
+
+#: includes/intastellar-account.php:586
+msgid "Sign-in did not complete. Please try again."
+msgstr "La connexion n’a pas abouti. Veuillez réessayer."
+
+#: includes/intastellar-account.php:587
+msgid "The Intastellar sign-in could not be loaded. Check your connection or ad blocker and reload the page."
+msgstr "La connexion Intastellar n’a pas pu être chargée. Vérifiez votre connexion ou votre bloqueur de publicités, puis rechargez la page."
+
+#: includes/intastellar-account.php:610
+msgid "Your site is now connected to your Intastellar account."
+msgstr "Votre site est maintenant relié à votre compte Intastellar."
+
+#: includes/intastellar-account.php:611
+msgid "Plan information updated."
+msgstr "Informations sur l’offre mises à jour."
+
+#: includes/intastellar-account.php:612
+msgid "Your site is no longer connected to an Intastellar account."
+msgstr "Votre site n’est plus relié à un compte Intastellar."
+
+#: includes/intastellar-account.php:613
+msgid "You are signed in with your Intastellar account."
+msgstr "Vous êtes connecté avec votre compte Intastellar."
+
+#: includes/intastellar-account.php:614
+msgid "You are signed out of your Intastellar account."
+msgstr "Vous êtes déconnecté de votre compte Intastellar."
+
+#: includes/intastellar-account.php:622
+msgid "Intastellar Account"
+msgstr "Compte Intastellar"
+
+#: includes/intastellar-account.php:623
+msgid "Connect your Intastellar account to use the features of your Intastellar plan on this site."
+msgstr "Reliez votre compte Intastellar pour utiliser les fonctionnalités de votre offre Intastellar sur ce site."
+
+#: includes/intastellar-account.php:645
+msgid "Connect your Intastellar account"
+msgstr "Relier votre compte Intastellar"
+
+#: includes/intastellar-account.php:646
+msgid "Sign in with the account you use for the Intastellar Consents dashboard, or create one for free. The banner keeps working the same way whether or not you connect."
+msgstr "Connectez-vous avec le compte que vous utilisez pour le tableau de bord Intastellar Consents, ou créez-en un gratuitement. La bannière fonctionne de la même façon, que vous reliiez votre compte ou non."
+
+#. translators: %s: domain of this website
+#: includes/intastellar-account.php:658
+#, php-format
+msgid "Signing in opens a window from intastellaraccounts.com. WordPress checks the sign-in with Intastellar and saves it on this site. When your plan is linked to the site, WordPress also sends this site's address (%s), WordPress version and language to Intastellar."
+msgstr "La connexion ouvre une fenêtre de intastellaraccounts.com. WordPress vérifie la connexion auprès d’Intastellar et l’enregistre sur ce site. Lorsque votre offre sera reliée au site, WordPress enverra aussi l’adresse de ce site (%s), la version de WordPress et la langue à Intastellar."
+
+#: includes/intastellar-account.php:687
+msgid "Connected"
+msgstr "Relié"
+
+#: includes/intastellar-account.php:687
+msgid "Signed in"
+msgstr "Connecté"
+
+#: includes/intastellar-account.php:693 includes/intastellar-billing.php:387
+msgid "Plan"
+msgstr "Offre"
+
+#: includes/intastellar-account.php:701
+msgid "Site ID"
+msgstr "ID du site"
+
+#: includes/intastellar-account.php:706
+msgid "Connected since"
+msgstr "Relié depuis le"
+
+#: includes/intastellar-account.php:711
+msgid "Plan last checked"
+msgstr "Dernière vérification de l’offre"
+
+#. translators: %s: human-readable time difference, e.g. "5 mins"
+#: includes/intastellar-account.php:716
+#, php-format
+msgid "%s ago"
+msgstr "il y a %s"
+
+#: includes/intastellar-account.php:720
+msgid "Intastellar could not be reached"
+msgstr "Impossible de joindre Intastellar"
+
+#: includes/intastellar-account.php:733
+msgid "Manage subscription"
+msgstr "Gérer l’abonnement"
+
+#: includes/intastellar-account.php:736
+msgid "Manage account"
+msgstr "Gérer le compte"
+
+#: includes/intastellar-account.php:739 includes/intastellar-account.php:742
+msgid "Refresh plan"
+msgstr "Actualiser l’offre"
+
+#: includes/intastellar-account.php:740
+msgid "Disconnect this site from your Intastellar account? Features from your plan stop working on this site."
+msgstr "Délier ce site de votre compte Intastellar ? Les fonctionnalités de votre offre cesseront de fonctionner sur ce site."
+
+#: includes/intastellar-account.php:740
+msgid "Disconnect"
+msgstr "Délier"
+
+#: includes/intastellar-account.php:743
+msgid "Sign out of your Intastellar account on this site?"
+msgstr "Se déconnecter de votre compte Intastellar sur ce site ?"
+
+#: includes/intastellar-account.php:743
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: includes/intastellar-account.php:778
+msgid "Plan features"
+msgstr "Fonctionnalités de l’offre"
+
+#: includes/intastellar-account.php:782
+msgid "Features run on the Intastellar service and turn on for this site automatically when your plan includes them."
+msgstr "Les fonctionnalités s’exécutent sur le service Intastellar et s’activent automatiquement pour ce site lorsque votre offre les inclut."
+
+#: includes/intastellar-account.php:784
+msgid "Available with an Intastellar plan once your site is connected. Everything else in the plugin stays free."
+msgstr "Disponibles avec une offre Intastellar une fois votre site relié. Tout le reste de l’extension reste gratuit."
+
+#: includes/intastellar-account.php:795
+msgid "Included"
+msgstr "Inclus"
+
+#: includes/intastellar-billing.php:318
+msgid "Paid plan"
+msgstr "Offre payante"
+
+#: includes/intastellar-billing.php:362 includes/intastellar-billing.php:374
+msgid "Organisation"
+msgstr "Organisation"
+
+#: includes/intastellar-billing.php:392
+msgid "Trial"
+msgstr "Essai"
+
+#: includes/intastellar-billing.php:394
+msgid "Payment due"
+msgstr "Paiement en attente"
+
+#. translators: %s: date
+#: includes/intastellar-billing.php:401
+#, php-format
+msgid "Ends %s"
+msgstr "Prend fin le %s"
+
+#. translators: %s: date
+#: includes/intastellar-billing.php:404
+#, php-format
+msgid "Trial until %s"
+msgstr "Essai jusqu’au %s"
+
+#. translators: %s: date
+#: includes/intastellar-billing.php:407
+#, php-format
+msgid "Renews %s"
+msgstr "Renouvellement le %s"
+
+#: includes/intastellar-billing.php:413 includes/intastellar-billing.php:416
+msgid "Could not be checked"
+msgstr "Vérification impossible"
+
+#: includes/intastellar-consent-log.php:98
+msgid "Sign in with your Intastellar account to see the consent log."
+msgstr "Connectez-vous avec votre compte Intastellar pour voir le journal des consentements."
+
+#: includes/intastellar-consent-log.php:137
+msgid "Intastellar did not accept your sign-in for the consent log. Sign out and sign in again on the Account tab."
+msgstr "Intastellar n’a pas accepté votre connexion pour le journal des consentements. Déconnectez-vous puis reconnectez-vous dans l’onglet Compte."
+
+#: includes/intastellar-consent-log.php:143
+msgid "Your Intastellar plan does not include the consent log."
+msgstr "Votre offre Intastellar n’inclut pas le journal des consentements."
+
+#: includes/intastellar-consent-log.php:151
+msgid "This domain does not belong to the organisation selected on the Account tab."
+msgstr "Ce domaine n’appartient pas à l’organisation sélectionnée dans l’onglet Compte."
+
+#: includes/intastellar-consent-log.php:154
+msgid "Your Intastellar account does not have access to the consent log for this domain."
+msgstr "Votre compte Intastellar n’a pas accès au journal des consentements de ce domaine."
+
+#: includes/intastellar-consent-log.php:157
+msgid "Intastellar Consents has no site with this domain. Check the Main domain in Banner Settings."
+msgstr "Intastellar Consents n’a aucun site avec ce domaine. Vérifiez le domaine principal dans les Réglages de la bannière."
+
+#: includes/intastellar-consent-log.php:159
+msgid "The consent log could not be loaded."
+msgstr "Le journal des consentements n’a pas pu être chargé."
+
+#: includes/intastellar-consent-log.php:195
+#: includes/intastellar-consent-log.php:724
+msgid "(empty response)"
+msgstr "(réponse vide)"
+
+#: includes/intastellar-consent-log.php:204
+#: includes/intastellar-cookie-table.php:92
+msgid "Necessary"
+msgstr "Nécessaires"
+
+#: includes/intastellar-consent-log.php:205
+#: includes/intastellar-cookie-table.php:95
+msgid "Functional"
+msgstr "Fonctionnels"
+
+#: includes/intastellar-consent-log.php:206
+#: includes/intastellar-cookie-table.php:93
+msgid "Analytics"
+msgstr "Statistiques"
+
+#: includes/intastellar-consent-log.php:207
+#: includes/intastellar-cookie-table.php:94
+msgid "Marketing"
+msgstr "Marketing"
+
+#: includes/intastellar-consent-log.php:358
+msgid "Every consent decision on this site, as recorded by Intastellar. Use it as proof of consent."
+msgstr "Chaque décision de consentement sur ce site, telle qu’enregistrée par Intastellar. Utilisez-le comme preuve du consentement."
+
+#: includes/intastellar-consent-log.php:370
+msgid "The consent log could not be shown."
+msgstr "Le journal des consentements n’a pas pu être affiché."
+
+#: includes/intastellar-consent-log.php:386
+msgid "Sign in to see your consent log"
+msgstr "Connectez-vous pour voir votre journal des consentements"
+
+#: includes/intastellar-consent-log.php:387
+msgid "The consent log is stored by Intastellar. Sign in with your Intastellar account to view and export it here."
+msgstr "Le journal des consentements est conservé par Intastellar. Connectez-vous avec votre compte Intastellar pour le consulter et l’exporter ici."
+
+#: includes/intastellar-consent-log.php:398
+msgid "This site runs on a local address"
+msgstr "Ce site fonctionne sur une adresse locale"
+
+#. translators: %s: local domain such as localhost or 127.0.0.1
+#: includes/intastellar-consent-log.php:403
+#, php-format
+msgid "Intastellar records consent decisions for the domain your banner runs on, and has none for %s. Enter your live domain as Main domain in Banner Settings to see its consent log here."
+msgstr "Intastellar enregistre les décisions de consentement pour le domaine sur lequel votre bannière est active, et n’en a aucune pour %s. Saisissez votre domaine en ligne comme « Domaine principal » dans les Réglages de la bannière pour voir ici son journal des consentements."
+
+#: includes/intastellar-consent-log.php:408
+#: includes/intastellar-consent-log.php:657
+#: includes/intastellar-consent-log.php:703
+msgid "Open Banner Settings"
+msgstr "Ouvrir les réglages de la bannière"
+
+#: includes/intastellar-consent-log.php:434
+msgid "From"
+msgstr "Du"
+
+#: includes/intastellar-consent-log.php:438
+msgid "To"
+msgstr "Au"
+
+#: includes/intastellar-consent-log.php:443
+msgid "Exclude bots"
+msgstr "Exclure les robots"
+
+#: includes/intastellar-consent-log.php:445
+msgid "Apply"
+msgstr "Appliquer"
+
+#: includes/intastellar-consent-log.php:488
+msgid "Decisions"
+msgstr "Décisions"
+
+#. translators: 1: number of consent decisions, 2: start date, 3: end date
+#: includes/intastellar-consent-log.php:493
+#, php-format
+msgid "%1$s decisions from %2$s to %3$s."
+msgstr "%1$s décisions du %2$s au %3$s."
+
+#: includes/intastellar-consent-log.php:508
+msgid "Export CSV"
+msgstr "Exporter en CSV"
+
+#: includes/intastellar-consent-log.php:513
+msgid "No consent decisions in this period."
+msgstr "Aucune décision de consentement sur cette période."
+
+#: includes/intastellar-consent-log.php:519
+msgid "Date"
+msgstr "Date"
+
+#: includes/intastellar-consent-log.php:520
+msgid "Decision"
+msgstr "Décision"
+
+#: includes/intastellar-consent-log.php:521
+msgid "Accepted categories"
+msgstr "Catégories acceptées"
+
+#: includes/intastellar-consent-log.php:522
+msgid "Regulation"
+msgstr "Réglementation"
+
+#: includes/intastellar-consent-log.php:523
+msgid "Country"
+msgstr "Pays"
+
+#: includes/intastellar-consent-log.php:524
+msgid "Visitor ID"
+msgstr "ID du visiteur"
+
+#: includes/intastellar-consent-log.php:549
+msgid "Consent log pages"
+msgstr "Pages du journal des consentements"
+
+#: includes/intastellar-consent-log.php:551
+msgid "Newer"
+msgstr "Plus récentes"
+
+#. translators: 1: current page number, 2: total number of pages
+#: includes/intastellar-consent-log.php:556
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Page %1$s sur %2$s"
+
+#: includes/intastellar-consent-log.php:560
+msgid "Older"
+msgstr "Plus anciennes"
+
+#: includes/intastellar-consent-log.php:590
+msgid "Upgrade to see your consent log"
+msgstr "Passez à une offre supérieure pour voir votre journal des consentements"
+
+#. translators: 1: current plan name, e.g. Free; 2: plan name that includes the consent log, e.g. Personal
+#: includes/intastellar-consent-log.php:596
+#, php-format
+msgid "Your organisation is on the %1$s plan. The consent log, with proof of consent and CSV export, is included from the %2$s plan."
+msgstr "Votre organisation utilise l’offre %1$s. Le journal des consentements, avec preuve du consentement et export CSV, est inclus à partir de l’offre %2$s."
+
+#. translators: %s: plan name that includes the consent log, e.g. Personal
+#: includes/intastellar-consent-log.php:603
+#, php-format
+msgid "The consent log, with proof of consent and CSV export, is included from the %s plan."
+msgstr "Le journal des consentements, avec preuve du consentement et export CSV, est inclus à partir de l’offre %s."
+
+#: includes/intastellar-consent-log.php:637
+msgid "This domain is not in the selected organisation"
+msgstr "Ce domaine n’appartient pas à l’organisation sélectionnée"
+
+#. translators: 1: domain, 2: organisation name
+#: includes/intastellar-consent-log.php:642
+#, php-format
+msgid "%1$s does not belong to %2$s, the organisation selected on the Account tab, so its consent log is not shown."
+msgstr "%1$s n’appartient pas à %2$s, l’organisation sélectionnée dans l’onglet Compte : son journal des consentements n’est donc pas affiché."
+
+#: includes/intastellar-consent-log.php:644
+msgid "your organisation"
+msgstr "votre organisation"
+
+#: includes/intastellar-consent-log.php:650
+msgid "Select the organisation that owns this domain on the Account tab."
+msgstr "Sélectionnez dans l’onglet Compte l’organisation à laquelle appartient ce domaine."
+
+#: includes/intastellar-consent-log.php:652
+msgid "Add the domain to the selected organisation in Intastellar Consents."
+msgstr "Ajoutez le domaine à l’organisation sélectionnée dans Intastellar Consents."
+
+#: includes/intastellar-consent-log.php:653
+#: includes/intastellar-consent-log.php:699
+msgid "If the domain is wrong, change the Main domain in Banner Settings."
+msgstr "Si le domaine est incorrect, modifiez le domaine principal dans les Réglages de la bannière."
+
+#: includes/intastellar-consent-log.php:656
+msgid "Choose organisation"
+msgstr "Choisir l’organisation"
+
+#: includes/intastellar-consent-log.php:677
+msgid "You don’t have access to this consent log"
+msgstr "Vous n’avez pas accès à ce journal des consentements"
+
+#. translators: 1: domain, 2: email address of the signed-in Intastellar account
+#: includes/intastellar-consent-log.php:683
+#, php-format
+msgid "The consent log for %1$s belongs to an organisation in Intastellar Consents that %2$s is not a member of."
+msgstr "Le journal des consentements de %1$s appartient à une organisation d’Intastellar Consents dont %2$s n’est pas membre."
+
+#. translators: %s: domain
+#: includes/intastellar-consent-log.php:690
+#, php-format
+msgid "The consent log for %s belongs to an organisation in Intastellar Consents that your account is not a member of."
+msgstr "Le journal des consentements de %s appartient à une organisation d’Intastellar Consents dont votre compte n’est pas membre."
+
+#: includes/intastellar-consent-log.php:697
+msgid "Ask an owner or admin of that organisation to add your Intastellar account as a member. Then reload this page."
+msgstr "Demandez à un propriétaire ou à un administrateur de cette organisation d’ajouter votre compte Intastellar comme membre, puis rechargez cette page."
+
+#: includes/intastellar-consent-log.php:698
+msgid "Or sign out and sign in with an Intastellar account that is already a member."
+msgstr "Ou déconnectez-vous et connectez-vous avec un compte Intastellar qui en est déjà membre."
+
+#: includes/intastellar-consent-log.php:702
+msgid "Switch account"
+msgstr "Changer de compte"
+
+#: includes/intastellar-consent-log.php:727
+msgid "API response (for troubleshooting)"
+msgstr "Réponse de l’API (pour le dépannage)"
+
+#. translators: %s: domain name
+#: includes/intastellar-cookie-table.php:25
+#, php-format
+msgid "Cookie data for %s could not be loaded."
+msgstr "Les données de cookies pour %s n'ont pas pu être chargées."
+
+#: includes/intastellar-cookie-table.php:92
+msgid "Essential for the website to function. Cannot be disabled."
+msgstr "Indispensables au fonctionnement du site. Ne peuvent pas être désactivés."
+
+#: includes/intastellar-cookie-table.php:93
+msgid "Help us understand how visitors interact with the website."
+msgstr "Nous aident à comprendre comment les visiteurs interagissent avec le site."
+
+#: includes/intastellar-cookie-table.php:94
+msgid "Used to track visitors across websites to display relevant advertisements."
+msgstr "Utilisés pour suivre les visiteurs d'un site à l'autre afin d'afficher des publicités pertinentes."
+
+#: includes/intastellar-cookie-table.php:95
+msgid "Enable enhanced functionality and personalisation, such as embedded content."
+msgstr "Permettent des fonctionnalités avancées et la personnalisation, comme le contenu intégré."
+
+#: includes/intastellar-cookie-table.php:96
+msgid "Security"
+msgstr "Sécurité"
+
+#: includes/intastellar-cookie-table.php:96
+msgid "Protect the website and its users against fraudulent activities and security breaches."
+msgstr "Protègent le site et ses utilisateurs contre les fraudes et les failles de sécurité."
+
+#: includes/intastellar-cookie-table.php:118
+msgid "Cookie"
+msgstr "Cookie"
+
+#: includes/intastellar-cookie-table.php:119
+msgid "Provider"
+msgstr "Fournisseur"
+
+#: includes/intastellar-cookie-table.php:120
+msgid "Purpose"
+msgstr "Finalité"
+
+#: includes/intastellar-cookie-table.php:121
+msgid "Expiry"
+msgstr "Expiration"
+
+#. translators: %s = date
+#: includes/intastellar-cookie-table.php:142
+#, php-format
+msgid "Last scanned: %s"
+msgstr "Dernière analyse : %s"
+
+#: includes/intastellar-cookie-table.php:147
+msgid "Powered by Intastellar Cookie Consents"
+msgstr "Propulsé par Intastellar Cookie Consents"
+
+#: includes/intastellar-cookie-table.php:160
+#: includes/intastellar-cookie-table.php:168
+msgid "Session"
+msgstr "Session"
+
+#: includes/intastellar-cookie-table.php:169
+msgid "1 day"
+msgstr "1 jour"
+
+#: includes/intastellar-cookie-table.php:170
+#, php-format
+msgid "%d days"
+msgstr "%d jours"
+
+#: includes/intastellar-cookie-table.php:172
+#, php-format
+msgid "%s year(s)"
+msgstr "%s an(s)"
+
+#: includes/intastellar-woocommerce.php:55
+msgid "Activate WP Consent API"
+msgstr "Activer WP Consent API"
+
+#: includes/intastellar-woocommerce.php:62
+msgid "Install WP Consent API"
+msgstr "Installer WP Consent API"
+
+#: includes/intastellar-woocommerce.php:68
+msgid "View WP Consent API"
+msgstr "Voir WP Consent API"
+
+#: includes/intastellar-woocommerce.php:84
+msgid "WooCommerce order attribution waits for your visitors’ marketing consent (WP Consent API is active)."
+msgstr "L’attribution des commandes de WooCommerce attend le consentement marketing de vos visiteurs (WP Consent API est actif)."
+
+#: includes/intastellar-woocommerce.php:90
+msgid "WooCommerce sets tracking cookies before consent"
+msgstr "WooCommerce dépose des cookies de suivi avant le consentement"
+
+#: includes/intastellar-woocommerce.php:92
+msgid "WooCommerce records where orders come from in Sourcebuster cookies (sbjs_). It only waits for your visitors’ marketing consent when the WP Consent API plugin is active. Without it, these cookies are set as soon as someone visits your shop."
+msgstr "WooCommerce enregistre la provenance des commandes dans des cookies Sourcebuster (sbjs_). Il n’attend le consentement marketing de vos visiteurs que si l’extension WP Consent API est active. Sans elle, ces cookies sont déposés dès qu’une personne visite votre boutique."
+
+#: includes/intastellar-woocommerce.php:97
+msgid "Or turn off order attribution under WooCommerce → Settings → Advanced → Features."
+msgstr "Ou désactivez l’attribution des commandes dans WooCommerce → Réglages → Avancé → Fonctionnalités."
+
+#: includes/intastellar-woocommerce.php:113
+msgid "WooCommerce order attribution sets cookies before consent."
+msgstr "L’attribution des commandes de WooCommerce dépose des cookies avant le consentement."
+
+#: includes/intastellarGDPRAdminPanelFooter.php:5
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+#: includes/intastellarGDPRAdminPanelHeader.php:21
+#: includes/intastellarGDPRAdminPanelHeader.php:40
+msgid "Intastellar Consents"
+msgstr "Intastellar Consents"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:36
+msgid "Docs"
+msgstr "Docs"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:48
+msgid "Enjoying Intastellar Consents? Leave us a review on WordPress.org — it helps others discover the plugin."
+msgstr "Vous aimez Intastellar Consents ? Laissez-nous un avis sur WordPress.org — cela aide d'autres utilisateurs à découvrir l'extension."
+
+#: includes/intastellarGDPRAdminPanelHeader.php:50
+msgid "Leave a review"
+msgstr "Laisser un avis"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:51
+msgid "Open on WordPress.org"
+msgstr "Ouvrir sur WordPress.org"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:52
+msgid "Maybe later"
+msgstr "Plus tard"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:59
+msgid "Leave a review on WordPress.org"
+msgstr "Laisser un avis sur WordPress.org"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:60
+msgid "Your review helps other users and supports the plugin. Thank you!"
+msgstr "Votre avis aide les autres utilisateurs et soutient l'extension. Merci !"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:62
+msgid "Open review page"
+msgstr "Ouvrir la page d'avis"
+
+#: includes/intastellarGDPRAdminPanelHeader.php:63
+msgid "Close"
+msgstr "Fermer"
+
+#. Plugin Name of the plugin
+#: intastellar-consents.php
+msgid "Intastellar Consents – GDPR Cookie Banner & Google Consent Mode"
+msgstr "Intastellar Consents – Bannière de cookies RGPD & Google Consent Mode"
+
+#. Description of the plugin
+#: intastellar-consents.php
+msgid "Free GDPR, CCPA, LGPD, POPIA cookie banner for WordPress. Automatically block tracking scripts and support Google Consent Mode."
+msgstr "Bannière de cookies gratuite pour le RGPD, le CCPA, la LGPD et la POPIA sur WordPress. Bloque automatiquement les scripts de suivi et prend en charge Google Consent Mode."

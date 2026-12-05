@@ -1,8 +1,6 @@
 <?php
 if (! defined('ABSPATH')) exit;
-echo
-'
-        <footer class="intastellarPoweredByLogoContainer">
-            <p>&copy; <?php echo date("Y") ?> Intastellar Solutions, International. All rights reserved.</p>
-        </footer>
-        ';
+?>
+<footer class="intastellar-footer">
+    <p>&copy; <?php echo esc_html(gmdate('Y')); ?> Intastellar Solutions, International. <?php esc_html_e('All rights reserved.', 'intastellar-gdpr-cookie-banner'); ?></p>
+</footer>

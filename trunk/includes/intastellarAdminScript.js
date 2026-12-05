@@ -54,138 +54,192 @@ window.addEventListener("DOMContentLoaded", function () {
         if (directLink) {
             directLink.addEventListener("click", function () { dismissBanner(); });
         }
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closePopup();
+        });
     })();
 
-    document.querySelectorAll(".intastellarPluginHeader__smallHeader-item").forEach((menu) => {
-        menu.addEventListener("click", function () {
-            if (this.getAttribute("href") == "#logo") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
+    /* Banner template picker: show options that belong to the selected template */
+    (function () {
+        var inputs = document.querySelectorAll('input[name="intastellarBannerStyle"]');
+        var options = document.querySelectorAll("[data-intastellar-template-option]");
+        if (!inputs.length || !options.length) return;
 
-            } else if (this.getAttribute("href") == "#text") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
-            } else if (this.getAttribute("href") == "#placement") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
-            } else if (this.getAttribute("href") == "#privacy") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
-            } else if (this.getAttribute("href") == "#language") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
-            } else if (this.getAttribute("href") == "#color") {
-                document.querySelector(this.getAttribute("href")).classList.toggle("intastellarPluginContent__items--show");
-            }
-        })
-    })
-
-    function isURL(str) {
-        const pattern = new RegExp('^(https?:\\/\\/)?' + // protocol
-            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|' + // domain name
-            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
-            '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*' + // port and path
-            '(\\?[;&a-z\\d%_.~+=-]*)?' + // query string
-            '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
-
-        const tmp = document.createElement('a');
-        tmp.href = str;
-
-        if (tmp.host !== window.location.host || tmp.host == window.location.host) {
-            if (pattern.test(str) && str.indexOf("policy") != -1 ||
-                pattern.test(str) && str.indexOf("cookie") != -1 ||
-                pattern.test(str) && str.indexOf("privat") != -1 ||
-                pattern.test(str) && str.indexOf("privacy") != -1 ||
-                pattern.test(str) && str.indexOf("datenschutz") != -1 ||
-                pattern.test(str) && str.indexOf("handelsbetingelser") != -1) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
+        function sync() {
+            var checked = document.querySelector('input[name="intastellarBannerStyle"]:checked');
+            var value = checked ? checked.value : "";
+            options.forEach(function (option) {
+                option.hidden = option.getAttribute("data-intastellar-template-option") !== value;
+            });
         }
-    }
 
-    function isURL(str) {
-        const pattern = new RegExp('^(https?:\\/\\/)?' + // protocol
-            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|' + // domain name
-            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
-            '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*' + // port and path
-            '(\\?[;&a-z\\d%_.~+=-]*)?' + // query string
-            '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
-
-        const tmp = document.createElement('a');
-        tmp.href = str;
-
-        if (tmp.host !== window.location.host || tmp.host == window.location.host) {
-            if (pattern.test(str) && str.indexOf("policy") != -1 ||
-                pattern.test(str) && str.indexOf("cookie") != -1 ||
-                pattern.test(str) && str.indexOf("privat") != -1 ||
-                pattern.test(str) && str.indexOf("privacy") != -1 ||
-                pattern.test(str) && str.indexOf("datenschutz") != -1 ||
-                pattern.test(str) && str.indexOf("handelsbetingelser") != -1) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
-    }
-
-
-    if (document.querySelector("#intastellarPrivacyLink_id") != null) {
-        if (!isURL(document.querySelector("#intastellarPrivacyLink_id").value)) {
-            document.querySelector("#intastellarPrivacyLink_id").style.borderColor = "red";
-        }
-        document.querySelector("#intastellarPrivacyLink_id").addEventListener("keyup", function (e) {
-            if (!isURL(e.target.value)) {
-                document.querySelector("#intastellarPrivacyLink_id").style.borderColor = "red";
-            } else {
-                document.querySelector("#intastellarPrivacyLink_id").style.borderColor = "";
-            }
-        })
-    }
-
-    /* if (document.querySelector("#intastellarCustomIcon_id") != null) {
-
-        document.querySelector("#intastellarCustomIcon_id").addEventListener("change", (e) => {
-            document.querySelector(".intastellarCookieSettingsLogo").src = e.target.value;
-        })
-    } */
-
-
-    let colorButton = document.getElementById("intastellarCookieBannerColor_id");
-    let colorDiv = document.getElementById("intastellarCookieBannerColorValue");
-    let previewColor = document.getElementById("intastellarBrandingPreviewColor");
-
-    function syncColorToPreview(val) {
-        if (previewColor) previewColor.style.backgroundColor = val;
-    }
-
-    if (colorButton != null && colorDiv != null) {
-        colorButton.oninput = function () {
-            colorDiv.value = colorButton.value;
-            syncColorToPreview(colorButton.value);
-        };
-        colorDiv.addEventListener("input", function (e) {
-            var val = e.target.value;
-            if (/^#[0-9a-fA-F]{6}$/.test(val) || /^[0-9a-fA-F]{6}$/.test(val)) {
-                if (val.indexOf("#") !== 0) val = "#" + val;
-                colorButton.value = val;
-                colorDiv.value = val;
-                syncColorToPreview(val);
-            }
+        inputs.forEach(function (input) {
+            input.addEventListener("change", sync);
         });
-    }
+        sync();
+    })();
 
-    const currentVersion = document.querySelector("#intastellarPluginVersion")?.textContent;
+    /* Color pickers: keep the hex text field, the swatch and template previews in sync */
+    (function () {
+        var previewVars = {
+            intastellarCookieBannerColor_id: "--intastellar-brand",
+            intastellarNovaBackgroundColor_id: "--intastellar-nova-bg"
+        };
+        var templates = document.querySelector(".intastellar-templates");
 
-    console.log(currentVersion);
+        document.querySelectorAll("[data-intastellar-color-for]").forEach(function (hexField) {
+            var swatch = document.getElementById(hexField.getAttribute("data-intastellar-color-for"));
+            if (!swatch) return;
 
-    fetch("https://apis.intastellarsolutions.com/js/wp-version-checker.php").then((response) => {
-        return response.json();
-    }).then((data) => {
-        if (data.version > currentVersion) {
-            document.querySelector(".intastellarPluginHeader__smallHeader-item--version").classList.add("intastellarPluginHeader__smallHeader-item--update");
-            document.querySelector(".intastellarPluginHeader__smallHeader-item--version").innerHTML = "Update Available";
+            function apply(val) {
+                var cssVar = previewVars[swatch.id];
+                if (templates && cssVar) templates.style.setProperty(cssVar, val);
+            }
+
+            swatch.addEventListener("input", function () {
+                hexField.value = swatch.value;
+                apply(swatch.value);
+            });
+            hexField.addEventListener("input", function (e) {
+                var val = e.target.value.trim();
+                if (/^#?[0-9a-fA-F]{6}$/.test(val)) {
+                    if (val.indexOf("#") !== 0) val = "#" + val;
+                    swatch.value = val;
+                    apply(val);
+                }
+            });
+        });
+    })();
+
+    /* Privacy policy URL: soft warning when the link doesn't look like a policy page */
+    (function () {
+        var field = document.getElementById("intastellarPrivacyLink_id");
+        var hint = document.getElementById("intastellarPrivacyLinkHint");
+        if (!field || !hint) return;
+
+        var policyKeywords = ["policy", "cookie", "privat", "privacy", "datenschutz", "handelsbetingelser"];
+
+        function looksLikePolicyUrl(str) {
+            var url;
+            try {
+                url = new URL(str);
+            } catch (e) {
+                return false;
+            }
+            var path = (url.pathname + url.search).toLowerCase();
+            return policyKeywords.some(function (keyword) {
+                return path.indexOf(keyword) !== -1;
+            });
         }
-    })
 
+        function check() {
+            var invalid = field.value.trim() !== "" && !looksLikePolicyUrl(field.value.trim());
+            field.classList.toggle("is-invalid", invalid);
+            hint.hidden = !invalid;
+        }
+
+        field.addEventListener("input", check);
+        check();
+    })();
+
+    /* Saving state: spinner on the clicked button, all submit buttons disabled to prevent double submits */
+    (function () {
+        var savingLabel = (window.intastellarAdmin && intastellarAdmin.saving) || "Saving…";
+
+        function buttonsOf(form) {
+            return form.querySelectorAll('button[type="submit"], input[type="submit"]');
+        }
+
+        document.querySelectorAll("form.intastellar-form").forEach(function (form) {
+            form.addEventListener("submit", function (e) {
+                if (form.classList.contains("is-saving")) {
+                    e.preventDefault();
+                    return;
+                }
+                var buttons = buttonsOf(form);
+                var submitter = e.submitter || buttons[buttons.length - 1];
+
+                // Disabled buttons are left out of the submitted data, so carry the clicked one's value.
+                if (submitter && submitter.name) {
+                    var carry = document.createElement("input");
+                    carry.type = "hidden";
+                    carry.name = submitter.name;
+                    carry.value = submitter.value;
+                    carry.setAttribute("data-intastellar-carry", "");
+                    form.appendChild(carry);
+                }
+
+                form.classList.add("is-saving");
+                form.setAttribute("aria-busy", "true");
+                buttons.forEach(function (button) {
+                    button.disabled = true;
+                });
+                if (submitter) {
+                    submitter.setAttribute("data-intastellar-label", submitter.textContent);
+                    submitter.classList.add("is-loading");
+                    submitter.textContent = savingLabel;
+                }
+            });
+        });
+
+        // Restore buttons when the page comes back from the back/forward cache.
+        window.addEventListener("pageshow", function (e) {
+            if (!e.persisted) return;
+            document.querySelectorAll("form.intastellar-form.is-saving").forEach(function (form) {
+                form.classList.remove("is-saving");
+                form.removeAttribute("aria-busy");
+                form.querySelectorAll("[data-intastellar-carry]").forEach(function (input) {
+                    input.remove();
+                });
+                buttonsOf(form).forEach(function (button) {
+                    button.disabled = false;
+                    if (button.hasAttribute("data-intastellar-label")) {
+                        button.textContent = button.getAttribute("data-intastellar-label");
+                        button.removeAttribute("data-intastellar-label");
+                    }
+                    button.classList.remove("is-loading");
+                });
+            });
+        });
+    })();
+
+    /* A/B testing: live traffic split labels and confirmations for destructive actions */
+    (function () {
+        var range = document.getElementById("intastellar_ab_split");
+        var outA = document.getElementById("intastellarABSplitA");
+        var outB = document.getElementById("intastellarABSplitB");
+        if (range && outA && outB) {
+            range.addEventListener("input", function () {
+                outB.textContent = range.value;
+                outA.textContent = 100 - parseInt(range.value, 10);
+            });
+        }
+
+        document.querySelectorAll("[data-intastellar-confirm]").forEach(function (button) {
+            button.addEventListener("click", function (e) {
+                if (!window.confirm(button.getAttribute("data-intastellar-confirm"))) {
+                    e.preventDefault();
+                }
+            });
+        });
+    })();
+
+    /* Cookie table shortcode copy button */
+    (function () {
+        var button = document.getElementById("icsShortcodeCopy");
+        var field = document.getElementById("icsShortcodeField");
+        if (!button || !field) return;
+
+        var label = button.textContent;
+        button.addEventListener("click", function () {
+            field.select();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(field.value);
+            } else {
+                document.execCommand("copy");
+            }
+            button.textContent = button.getAttribute("data-copied-label") || label;
+            setTimeout(function () { button.textContent = label; }, 2000);
+        });
+    })();
 });

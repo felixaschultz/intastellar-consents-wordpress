@@ -39,15 +39,142 @@ function intastellar_wp_consent_type($consent_type)
 
 require_once(ABSPATH . 'wp-admin/includes/plugin.php');
 
-// get the plugin version
-$plugin_data = get_plugin_data(__FILE__);
-$plugin_version = $plugin_data['Version'];
+/**
+ * Plugin version, read from the main plugin file header (cached per request).
+ */
+function intastellar_plugin_version()
+{
+    static $version = null;
+    if ($version === null) {
+        $plugin_data = get_plugin_data(INTASTELLAR_CONSENTS_PLUGIN_FILE, false, false);
+        $version = isset($plugin_data['Version']) ? $plugin_data['Version'] : '';
+    }
+    return $version;
+}
+
+/**
+ * Banner templates supported by the Intastellar Consents runtime (uc.js / cb.js).
+ * Keys are the values passed to window.INTA.settings.design.
+ */
+function intastellar_banner_templates()
+{
+    return array(
+        'overlay'  => array(
+            'label'       => __('Classic', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Centered card in your brand color with your logo, over a dimmed page.', 'intastellar-gdpr-cookie-banner'),
+        ),
+        'banner'   => array(
+            'label'       => __('Banner', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Full-width bottom bar with the buttons in a white column.', 'intastellar-gdpr-cookie-banner'),
+        ),
+        'bannerV2' => array(
+            'label'       => __('Banner V2', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Floating card with your logo, buttons and category toggles.', 'intastellar-gdpr-cookie-banner'),
+        ),
+        'nova'     => array(
+            'label'       => __('Nova', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Floating dark card with a bold, modern look.', 'intastellar-gdpr-cookie-banner'),
+            'badge'       => __('New', 'intastellar-gdpr-cookie-banner'),
+        ),
+        'premium'  => array(
+            'label'       => __('Premium', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Centered dialog with tinted brand colors.', 'intastellar-gdpr-cookie-banner'),
+            'badge'       => __('New', 'intastellar-gdpr-cookie-banner'),
+        ),
+    );
+}
+
+/** Banner placement: "ltr" (left) or "rtl" (right). */
+function intastellar_sanitize_position($value)
+{
+    return $value === 'rtl' ? 'rtl' : 'ltr';
+}
+
+/** Banner language: one of intastellar_banner_languages(), else "auto". */
+function intastellar_sanitize_language($value)
+{
+    $value = is_string($value) ? $value : '';
+    return array_key_exists($value, intastellar_banner_languages()) ? $value : 'auto';
+}
+
+/** Yes/no setting stored as "true" / "false". */
+function intastellar_sanitize_true_false($value)
+{
+    return filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+}
+
+/** Checkbox stored as "true", or "" when unticked. */
+function intastellar_sanitize_checkbox($value)
+{
+    return filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : '';
+}
+
+/** Domain such as "example.com": no scheme, path or characters a host name cannot contain. */
+function intastellar_sanitize_domain($value)
+{
+    $value = strtolower(trim(preg_replace('#^[a-z][a-z0-9+.-]*://#i', '', (string) $value)));
+    $value = preg_replace('#[/?\#].*$#', '', $value);
+    return preg_replace('/[^a-z0-9.\-:]/', '', $value);
+}
+
+/**
+ * Only accept known template keys; fall back to the default "overlay" template.
+ */
+function intastellar_sanitize_banner_style($value)
+{
+    $value = sanitize_text_field((string) $value);
+    return array_key_exists($value, intastellar_banner_templates()) ? $value : 'overlay';
+}
+
+/**
+ * Every option in the shared settings group. options.php resets any registered option
+ * that is missing from a submitted form, so each settings form re-posts the ones it
+ * does not edit (see intastellar_render_hidden_option_fields()).
+ */
+function intastellar_registered_option_names()
+{
+    return array(
+        'intastellarCustomIcon',
+        'intastellarCookieBannerColor',
+        'intastellarCookieBanner-brandName',
+        'intastellarPrivacyLink',
+        'intastellarPrivacyLink-checkbox',
+        'intastellarSetCookiePosition',
+        'intastellarDisplayCookieNoticeText',
+        'intastellarSelectLanguage',
+        'intastellarCCPA',
+        'intastellarCCPAUrl',
+        'intastellarDisplayCookieAdvenced',
+        'intastellarCCPAcollection',
+        'intastellarCookieList',
+        'intastellarSiteRoot',
+        'intastellarBannerStyle',
+        'intastellarNovaBackgroundColor',
+        'intastellarPluginVersion',
+    );
+}
+
+/**
+ * Output hidden inputs for all registered options except those edited on the current page.
+ *
+ * @param string[] $edited Option names rendered as visible fields by the page.
+ */
+function intastellar_render_hidden_option_fields($edited)
+{
+    foreach (array_diff(intastellar_registered_option_names(), $edited) as $option) {
+        printf(
+            '<input type="hidden" name="%s" value="%s">',
+            esc_attr($option),
+            esc_attr((string) get_option($option, ''))
+        );
+    }
+}
 
 function intastellarSettingsRegistration()
 {
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCustomIcon', array(
         'type' => 'string',
-        'sanitize_callback' => 'esc_url',
+        'sanitize_callback' => 'esc_url_raw',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCookieBannerColor', array(
@@ -55,34 +182,34 @@ function intastellarSettingsRegistration()
         'sanitize_callback' => 'sanitize_hex_color',
     ));
 
-    register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCookieBannerBrandName', array(
+    register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCookieBanner-brandName', array(
         'type' => 'string',
         'sanitize_callback' => 'sanitize_text_field',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarPrivacyLink', array(
         'type' => 'string',
-        'sanitize_callback' => 'esc_url',
+        'sanitize_callback' => 'esc_url_raw',
     ));
 
-    register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarPrivacyLinkCheckbox', array(
+    register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarPrivacyLink-checkbox', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_checkbox',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarSetCookiePosition', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_position',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarDisplayCookieNoticeText', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_true_false',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarSelectLanguage', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_language',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCCPA', array(
@@ -92,7 +219,7 @@ function intastellarSettingsRegistration()
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCCPAUrl', array(
         'type' => 'string',
-        'sanitize_callback' => 'esc_url',
+        'sanitize_callback' => 'esc_url_raw',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarDisplayCookieAdvenced', array(
@@ -107,17 +234,23 @@ function intastellarSettingsRegistration()
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarCookieList', array(
         'type' => 'string',
-        'sanitize_callback' => 'wp_kses_post',
+        'sanitize_callback' => 'sanitize_textarea_field',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarSiteRoot', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_domain',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarBannerStyle', array(
         'type' => 'string',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'intastellar_sanitize_banner_style',
+        'default' => 'overlay',
+    ));
+
+    register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarNovaBackgroundColor', array(
+        'type' => 'string',
+        'sanitize_callback' => 'sanitize_hex_color',
     ));
 
     register_setting('intastellar-gdpr-cookie-banner_plugin_options-group', 'intastellarPluginVersion', array(
@@ -147,6 +280,10 @@ add_action('admin_init', 'intastellar_maybe_set_activation_timestamp', 0);
 function intastellar_activation_redirect()
 {
     if (! get_transient('intastellar_activation_redirect')) {
+        return;
+    }
+    // Only an administrator's next page load, never AJAX, cron or another user's request.
+    if (wp_doing_ajax() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI) || ! current_user_can('manage_options')) {
         return;
     }
     if (isset($_GET['activate-multi'])) {
@@ -378,6 +515,9 @@ function intastellar_dashboard_widget_render()
     if (! $langs_match && $banner_lang !== 'auto' && $site_lang_key !== '') {
         echo '<p class="intastellar-widget-warning">' . esc_html__('Banner and site language differ — consider matching them for EU compliance.', 'intastellar-gdpr-cookie-banner') . '</p>';
     }
+    if (function_exists('intastellar_wc_render_widget_notice')) {
+        intastellar_wc_render_widget_notice();
+    }
 
     if (!$privacy_set) {
         echo '<p class="intastellar-dashboard-widget__message">' . esc_html__('Add a privacy policy URL in the Privacy tab to improve compliance.', 'intastellar-gdpr-cookie-banner') . '</p>';
@@ -485,7 +625,6 @@ function intastellar_dashboard_render()
     $detected_normalized   = $detected_domain ? strtolower($detected_domain) : '';
     $configured_normalized = $configured_domain !== '' ? strtolower($configured_domain) : $detected_normalized;
     $domains_match         = ($detected_normalized === $configured_normalized);
-    $display_configured    = $configured_domain !== '' ? $configured_domain : ($detected_domain ? $detected_domain : '—');
     $domain_mismatch = ($detected_normalized !== '' && $configured_domain !== '' && ! $domains_match);
 
     echo '<div class="intastellar-settings-dashboard">';
@@ -532,9 +671,11 @@ function intastellar_dashboard_render()
 
     // Banner Settings card
     echo '<a href="' . esc_url($cookie_settings_url) . '" class="intastellar-settings-dashboard__card intastellar-settings-dashboard__card--link">';
-    echo '<span class="intastellar-settings-dashboard__card-label">' . esc_html__('Banner Settings', 'intastellar-gdpr-cookie-banner') . '</span>';
-    echo '<span class="intastellar-settings-dashboard__card-value">' . esc_html($display_configured) . '</span>';
-    echo '<span class="intastellar-settings-dashboard__card-action">' . esc_html__('Placement, domain, more', 'intastellar-gdpr-cookie-banner') . ' &rarr;</span>';
+    $templates = intastellar_banner_templates();
+    $template  = $templates[intastellar_sanitize_banner_style(get_option('intastellarBannerStyle', 'overlay'))];
+    echo '<span class="intastellar-settings-dashboard__card-label">' . esc_html__('Banner template', 'intastellar-gdpr-cookie-banner') . '</span>';
+    echo '<span class="intastellar-settings-dashboard__card-value">' . esc_html($template['label']) . '</span>';
+    echo '<span class="intastellar-settings-dashboard__card-action">' . esc_html__('Template, placement, domain', 'intastellar-gdpr-cookie-banner') . ' &rarr;</span>';
     echo '</a>';
 
     // Privacy card
@@ -587,7 +728,9 @@ function intastellar_dashboard_widget_icon_script()
     if (! $screen || $screen->id !== 'dashboard' || ! current_user_can('manage_options')) {
         return;
     }
-    wp_localize_script('jquery', 'intastellarDashboardWidget', array(
+    wp_register_script('intastellar-dashboard-widget', false, array(), intastellar_plugin_version(), true);
+    wp_enqueue_script('intastellar-dashboard-widget');
+    wp_localize_script('intastellar-dashboard-widget', 'intastellarDashboardWidget', array(
         'iconSvg' => intastellar_get_widget_icon_svg(),
     ));
     $script = "document.addEventListener('DOMContentLoaded', function() {\n"
@@ -604,7 +747,7 @@ function intastellar_dashboard_widget_icon_script()
         . "    h.insertBefore(wrap, h.firstChild);\n"
         . "  }\n"
         . "});\n";
-    wp_add_inline_script('jquery', $script, 'after');
+    wp_add_inline_script('intastellar-dashboard-widget', $script, 'after');
 }
 add_action('admin_enqueue_scripts', 'intastellar_dashboard_widget_icon_script');
 
@@ -665,16 +808,19 @@ function initIntastellarAdminStyles($hook)
         return;
     }
 
-    $plugin_version = get_plugin_data(__FILE__)['Version'];
+    $plugin_version = intastellar_plugin_version();
     wp_register_style('intastellarStyle', plugin_dir_url(__FILE__) . 'intastellarAdminStyle.css', false, $plugin_version, 'all');
     wp_enqueue_style('intastellarStyle');
 
     if ($is_plugin_page) {
-        wp_enqueue_script('intastellarScript', plugin_dir_url(__FILE__) . 'intastellarAdminScript.js', array('jquery'), $plugin_version, true);
+        wp_enqueue_script('intastellarScript', plugin_dir_url(__FILE__) . 'intastellarAdminScript.js', array(), $plugin_version, true);
         wp_localize_script('intastellarScript', 'intastellarReview', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'reviewUrl' => intastellar_get_review_url(),
             'nonce' => wp_create_nonce('intastellar_dismiss_review'),
+        ));
+        wp_localize_script('intastellarScript', 'intastellarAdmin', array(
+            'saving' => __('Saving…', 'intastellar-gdpr-cookie-banner'),
         ));
     }
 }
@@ -683,15 +829,16 @@ function intastellar_enqueue_media_uploader($hook)
 {
     // Only load on plugin pages to prevent conflicts with media library
     if (strpos($hook, 'intastellar-gdpr-cookie-banner') === false) {
-        error_log('intastellar_enqueue_media_uploader skipped for hook: ' . $hook);
         return;
     }
 
-    error_log('intastellar_enqueue_media_uploader executed for hook: ' . $hook);
-
-    $plugin_version = get_plugin_data(__FILE__)['Version'];
+    $plugin_version = intastellar_plugin_version();
     wp_enqueue_media();
     wp_enqueue_script('intastellar-media-uploader', plugin_dir_url(__FILE__) . 'media-uploader.js', array('jquery'), $plugin_version, true);
+    wp_localize_script('intastellar-media-uploader', 'intastellarMediaUploader', array(
+        'title'  => __('Choose Logo', 'intastellar-gdpr-cookie-banner'),
+        'button' => __('Use this logo', 'intastellar-gdpr-cookie-banner'),
+    ));
 }
 
 add_action('admin_enqueue_scripts', 'intastellar_enqueue_media_uploader');
@@ -701,12 +848,14 @@ function initIntastellarSettingsPage()
     // Position after control panel
     $menu_position = 2;
     add_menu_page('Intastellar CMP', 'Intastellar CMP', 'manage_options', 'intastellar-gdpr-cookie-banner', 'intastellarGDPRSettingsForm', intastellar_get_menu_icon_url(), $menu_position);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "Dashboard", "Dashboard", "manage_options", "intastellar-gdpr-cookie-banner", "intastellarGDPRSettingsForm", null);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "Branding", "Branding", "manage_options", "intastellar-gdpr-cookie-banner/branding", "intastellarCookieBranding", null);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "Settings", "Settings", "manage_options", "intastellar-gdpr-cookie-banner/settings", "intastellarCookieSettings", null);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "Privacy", "Privacy", "manage_options", "intastellar-gdpr-cookie-banner/privacy", "intastellarGDPRPrivacyPage", null);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "A/B Testing", "A/B Testing", "manage_options", "intastellar-gdpr-cookie-banner/ab-testing", "intastellarABTesting", null);
-    add_submenu_page("intastellar-gdpr-cookie-banner", "Help", "Help", "manage_options", "intastellar-gdpr-cookie-banner/help", "intastellarCookieHelp", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Dashboard', 'intastellar-gdpr-cookie-banner'), __('Dashboard', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner", "intastellarGDPRSettingsForm", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Branding', 'intastellar-gdpr-cookie-banner'), __('Branding', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/branding", "intastellarCookieBranding", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Banner Settings', 'intastellar-gdpr-cookie-banner'), __('Banner Settings', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/settings", "intastellarCookieSettings", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Privacy Policy', 'intastellar-gdpr-cookie-banner'), __('Privacy Policy', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/privacy", "intastellarGDPRPrivacyPage", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('A/B Testing', 'intastellar-gdpr-cookie-banner'), __('A/B Testing', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/ab-testing", "intastellarABTesting", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Consent log', 'intastellar-gdpr-cookie-banner'), __('Consent log', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/consent-log", "intastellarConsentLogPage", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Account', 'intastellar-gdpr-cookie-banner'), __('Account', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/account", "intastellarAccountPage", null);
+    add_submenu_page("intastellar-gdpr-cookie-banner", __('Help', 'intastellar-gdpr-cookie-banner'), __('Help', 'intastellar-gdpr-cookie-banner'), "manage_options", "intastellar-gdpr-cookie-banner/help", "intastellarCookieHelp", null);
 }
 add_action('admin_menu', 'initIntastellarSettingsPage');
 
@@ -766,425 +915,415 @@ function loadIntastellarCookieBanner()
                 'logo' => $logo,
                 'color' => $color,
                 'company' => $brandName,
-                'design' => get_option('intastellarBannerStyle'),
+                'design' => intastellar_sanitize_banner_style(get_option('intastellarBannerStyle', 'overlay')),
+                'novaBackgroundColor' => get_option('intastellarNovaBackgroundColor') ?: null,
                 'text' => filter_var(get_option('intastellarDisplayCookieNoticeText'), FILTER_VALIDATE_BOOLEAN),
                 'requiredCookies' => $requiredCookies,
                 'advanced' => $advanced,
                 'rootDomain' => $rootDomain
             ),
-        )),
+            'experiment' => function_exists('intastellar_ab_frontend_experiment') ? intastellar_ab_frontend_experiment() : null,
+            'siteId' => function_exists('intastellar_account_site_id') ? intastellar_account_site_id() : null,
+        // Escape < > & ' " so no saved value can change how the inline script is parsed.
+        ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
         'before'
     );
 }
 
-?>
-<?php
-function intastellarCookieSettings()
+
+/**
+ * Banner languages offered in the settings (value => label).
+ */
+function intastellar_banner_languages()
 {
-    $value = get_option('intastellarDisplayCookieNoticeText');
-    $value1 = get_option('intastellarSetCookiePosition');
-    $language = get_option('intastellarSelectLanguage');
-    $banner_style = get_option('intastellarBannerStyle') ? get_option('intastellarBannerStyle') : 'overlay';
-    $cookie_list = get_option('intastellarCookieList');
-    $plugin_dir = plugin_dir_url(__FILE__);
-?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <section class="intastellarPluginGrid">
-            <div class="intastellarPluginContent">
-                <header class="intastellarPluginPage-header">
-                    <h3 class="intastellarPluginHeader__headline"><?php esc_html_e('Settings', 'intastellar-gdpr-cookie-banner'); ?></h3>
-                </header>
-
-                <div class="intastellar-settings-page">
-                    <form method="post" action="options.php" enctype="multipart/form-data" class="intastellar-settings-page__form">
-                        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
-
-                        <div class="intastellar-settings-page__cards">
-                            <div class="intastellar-settings-page__card intastellar-settings-page__card--wide">
-                                <label class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Banner style', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <div class="intastellar-settings-page__style-grid">
-                                    <label class="intastellarPlugin-style-seletor" for="overlay">
-                                        <input type="radio" value="overlay" <?php checked($banner_style, 'overlay'); ?> name="intastellarBannerStyle" id="overlay">
-                                        <div class="intastellar-banner-style-preview-wrapper">
-                                            <img class="intastellar-banner-style-preview" src="<?php echo esc_url($plugin_dir . 'assets/banner-design-2.png'); ?>" alt="">
-                                        </div>
-                                    </label>
-                                    <label class="intastellarPlugin-style-seletor" for="banner">
-                                        <input type="radio" value="banner" <?php checked($banner_style, 'banner'); ?> name="intastellarBannerStyle" id="banner">
-                                        <div class="intastellar-banner-style-preview-wrapper">
-                                            <img class="intastellar-banner-style-preview --banner" src="<?php echo esc_url($plugin_dir . 'assets/banner-design-1.png'); ?>" alt="">
-                                        </div>
-                                    </label>
-                                    <label class="intastellarPlugin-style-seletor" for="bannerV2">
-                                        <input type="radio" value="bannerV2" <?php checked($banner_style, 'bannerV2'); ?> name="intastellarBannerStyle" id="bannerV2">
-                                        <div class="intastellar-banner-style-preview-wrapper">
-                                            <img class="intastellar-banner-style-preview --banner" src="<?php echo esc_url($plugin_dir . 'assets/banner-design-2-v2.png'); ?>" alt="">
-                                        </div>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="intastellar-settings-page__card">
-                                <label for="intastellarSetCookiePosition_id" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Placement', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <select name="intastellarSetCookiePosition" class="intastellar-settings-page__input" id="intastellarSetCookiePosition_id">
-                                    <option value="ltr" <?php selected($value1, 'ltr'); ?>><?php esc_html_e('Left', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="rtl" <?php selected($value1, 'rtl'); ?>><?php esc_html_e('Right', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                </select>
-                            </div>
-
-                            <div class="intastellar-settings-page__card">
-                                <label for="rootDomain" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Main domain', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <input type="text" name="intastellarSiteRoot" class="intastellar-settings-page__input" id="rootDomain" value="<?php echo esc_attr(get_option('intastellarSiteRoot') ?: get_bloginfo('url')); ?>" placeholder="example.com">
-                            </div>
-
-                            <div class="intastellar-settings-page__card">
-                                <label for="intastellarSelectLanguage_id" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Language', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <select id="intastellarSelectLanguage_id" class="intastellar-settings-page__input" name="intastellarSelectLanguage">
-                                    <option value="auto" <?php selected($language, 'auto'); ?>><?php esc_html_e('Auto detect', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="danish" <?php selected($language, 'danish'); ?>><?php esc_html_e('Danish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="dutch" <?php selected($language, 'dutch'); ?>><?php esc_html_e('Dutch', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="english" <?php selected($language, 'english'); ?>><?php esc_html_e('English', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="french" <?php selected($language, 'french'); ?>><?php esc_html_e('French', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="finnish" <?php selected($language, 'finnish'); ?>><?php esc_html_e('Finnish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="german" <?php selected($language, 'german'); ?>><?php esc_html_e('German', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="italian" <?php selected($language, 'italian'); ?>><?php esc_html_e('Italian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="norwegian" <?php selected($language, 'norwegian'); ?>><?php esc_html_e('Norwegian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="russian" <?php selected($language, 'russian'); ?>><?php esc_html_e('Russian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="spanish" <?php selected($language, 'spanish'); ?>><?php esc_html_e('Spanish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="swedish" <?php selected($language, 'swedish'); ?>><?php esc_html_e('Swedish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="japanese" <?php selected($language, 'japanese'); ?>><?php esc_html_e('Japanese', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                    <option value="korean" <?php selected($language, 'korean'); ?>><?php esc_html_e('Korean', 'intastellar-gdpr-cookie-banner'); ?></option>
-                                </select>
-                            </div>
-
-                            <div class="intastellar-settings-page__card intastellar-settings-page__card--wide">
-                                <label for="cookieList" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Strictly Necessary Cookies', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <p class="intastellar-settings-page__hint"><?php esc_html_e('These cookies are always set and cannot be disabled because they are required for core functionality. Comma-separated or one per line.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                                <textarea name="intastellarCookieList" id="cookieList" class="intastellar-settings-page__textarea" rows="6" placeholder="cookie1, cookie2, cookie3"><?php echo esc_textarea($cookie_list); ?></textarea>
-                            </div>
-
-                            <div class="intastellar-settings-page__card">
-                                <label class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Display cookie notice text', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <div class="intastellar-settings-page__radio-row">
-                                    <label class="intastellar-settings-page__radio-label">
-                                        <input type="radio" name="intastellarDisplayCookieNoticeText" value="true" <?php checked($value, 'true'); ?>>
-                                        <?php esc_html_e('Yes', 'intastellar-gdpr-cookie-banner'); ?>
-                                    </label>
-                                    <label class="intastellar-settings-page__radio-label">
-                                        <input type="radio" name="intastellarDisplayCookieNoticeText" value="false" <?php echo ($value !== 'true') ? 'checked="checked"' : ''; ?>>
-                                        <?php esc_html_e('No', 'intastellar-gdpr-cookie-banner'); ?>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <input type="hidden" id="intastellarCustomIcon_id" name="intastellarCustomIcon" value="<?php echo esc_attr(get_option('intastellarCustomIcon')); ?>">
-                        <input type="hidden" id="intastellarCookieBannerColor_id" name="intastellarCookieBannerColor" value="<?php echo esc_attr(get_option('intastellarCookieBannerColor') ?: get_theme_mod('background_color')); ?>">
-                        <input type="hidden" id="intastellarPrivacyLink_id" name="intastellarPrivacyLink" value="<?php echo esc_attr(get_option('intastellarPrivacyLink')); ?>">
-                        <input type="hidden" id="intastellarPrivacyLink-checkbox" name="intastellarPrivacyLink-checkbox" value="<?php echo esc_attr(get_option('intastellarPrivacyLink-checkbox')); ?>">
-                        <input type="hidden" name="intastellarCookieBanner-brandName" value="<?php echo esc_attr(get_option('intastellarCookieBanner-brandName') ?: get_bloginfo('name')); ?>">
-                        <button type="submit" class="intastellarPluginSaveButton"><?php esc_html_e('Save changes', 'intastellar-gdpr-cookie-banner'); ?></button>
-                    </form>
-                </div>
-
-                <p class="intastellar-settings-page__footer"><?php esc_html_e('You can also read the docs and download the newest version:', 'intastellar-gdpr-cookie-banner'); ?> <a href="https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs?utm_medium=wordpress_plugin&utm_source=<?php echo esc_url(isset($_SERVER['HTTP_HOST']) ? sanitize_url(wp_unslash($_SERVER['HTTP_HOST'])) : ''); ?>" target="_blank" rel="noopener"><?php esc_html_e('Intastellar GDPR cookie banner', 'intastellar-gdpr-cookie-banner'); ?></a></p>
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
-            </div>
-        </section>
-    </section>
-<?php
+    return array(
+        'auto'      => __('Auto detect', 'intastellar-gdpr-cookie-banner'),
+        'danish'    => __('Danish', 'intastellar-gdpr-cookie-banner'),
+        'dutch'     => __('Dutch', 'intastellar-gdpr-cookie-banner'),
+        'english'   => __('English', 'intastellar-gdpr-cookie-banner'),
+        'french'    => __('French', 'intastellar-gdpr-cookie-banner'),
+        'finnish'   => __('Finnish', 'intastellar-gdpr-cookie-banner'),
+        'german'    => __('German', 'intastellar-gdpr-cookie-banner'),
+        'italian'   => __('Italian', 'intastellar-gdpr-cookie-banner'),
+        'norwegian' => __('Norwegian', 'intastellar-gdpr-cookie-banner'),
+        'russian'   => __('Russian', 'intastellar-gdpr-cookie-banner'),
+        'spanish'   => __('Spanish', 'intastellar-gdpr-cookie-banner'),
+        'swedish'   => __('Swedish', 'intastellar-gdpr-cookie-banner'),
+        'japanese'  => __('Japanese', 'intastellar-gdpr-cookie-banner'),
+        'korean'    => __('Korean', 'intastellar-gdpr-cookie-banner'),
+    );
 }
-?>
-<?php
-function intastellarGDPRSettingsForm()
-{
-    $checkbox = get_option('intastellarPrivacyLink-checkbox');
-    $language = get_option('intastellarSelectLanguage');
-    $plugin_version = get_plugin_data(__FILE__)['Version'];
-?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <?php
-        $plugin_version = get_plugin_data(__FILE__)['Version'];
-        if ($plugin_version != get_option('intastellarPluginVersion')) {
-            update_option('intastellarPluginVersion', $plugin_version);
-            esc_html('<div class="intastellarPluginContent__items --update">New Version: ' . $plugin_version . '</div>');
-        }
-        ?>
-        <section class="intastellarPluginGrid">
-            <div class="intastellarPluginContent">
-                <?php intastellar_dashboard_render(); ?>
-                <!-- <form method="post" action="options.php" enctype="multipart/form-data">
-                    <p><?php esc_html_e('To get started we need your Privacy Policy URL. After that you can edit the branding (brand color and logo) and in Settings configure placement, cookie notice text, and language.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                    <p><?php esc_html_e('Let\'s get started with your privacy policy and preferred language.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                    <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
-                    <section id="privacy" class="intastellarPluginContent__items">
-                        <label for="intastellarPrivacyLink_id"><?php echo esc_html(__('URL to your Privacy Policy page*:', 'intastellar-gdpr-cookie-banner')); ?></label>
-                        <section>
-                            <input type='text' class="regular-text" id="intastellarPrivacyLink_id" name="intastellarPrivacyLink" required value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarPrivacyLink'))); ?>">
-                            <input type="checkbox" class="intastellarPluginContent__items-checkbox" id="intastellarPrivacyLink-checkbox" name="intastellarPrivacyLink-checkbox" value="true" <?php echo esc_html(sanitize_text_field(($checkbox == 'true' ? 'checked="checked"' : ''))); ?>> <label for="intastellarPrivacyLink-checkbox"><?php esc_html_e('Open in new window', 'intastellar-gdpr-cookie-banner'); ?></label>
-                        </section>
-                    </section>
-                    <section class="intastellarPluginContent__items">
-                        <label for="rootDomain"><?php esc_html_e('Your Main Domain', 'intastellar-gdpr-cookie-banner'); ?></label>
-                        <input type="text" name="intastellarSiteRoot" class="regular-text" id="rootDomain" value="<?php echo esc_attr(sanitize_text_field(get_option("intastellarSiteRoot"))); ?>">
-                    </section>
-                    <section id="language" class="intastellarPluginContent__items">
-                        <label for="intastellarSelectLanguage_id"><?php esc_html_e('Language:', 'intastellar-gdpr-cookie-banner'); ?></label>
-                        <select id="intastellarSelectLanguage_id" class="regular-text" name="intastellarSelectLanguage">
-                            <option value="auto" <?php echo esc_attr(sanitize_text_field(($language == 'auto' ? 'selected="selected"' : ''))); ?> selected><?php esc_html_e('Auto detect', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="danish" <?php echo esc_attr(sanitize_text_field(($language == 'danish' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Danish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="dutch" <?php echo esc_attr(sanitize_text_field(($language == 'dutch' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Dutch', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="english" <?php echo esc_attr(sanitize_text_field(($language == 'english' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('English', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="french" <?php echo esc_attr(sanitize_text_field(($language == 'french' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('French', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="finnish" <?php echo esc_attr(sanitize_text_field(($language == 'finnish' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Finnish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="german" <?php echo esc_attr(sanitize_text_field(($language == 'german' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('German', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="italian" <?php echo esc_attr(sanitize_text_field(($language == 'italian' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Italian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="norwegian" <?php echo esc_attr(sanitize_text_field(($language == 'norwegian' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Norwegian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="russian" <?php echo esc_attr(sanitize_text_field(($language == 'russian' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Russian', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="spanish" <?php echo esc_attr(sanitize_text_field(($language == 'spanish' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Spanish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                            <option value="swedish" <?php echo esc_attr(sanitize_text_field(($language == 'swedish' ? 'selected="selected"' : ''))); ?>><?php esc_html_e('Swedish', 'intastellar-gdpr-cookie-banner'); ?></option>
-                        </select>
-                    </section>
-                    <input type='hidden' class="regular-text --fullWidth" id="intastellarCustomIcon_id" name="intastellarCustomIcon" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarCustomIcon'))); ?>">
-                    <input type="hidden" name="intastellarSetCookiePosition" id="intastellarSetCookiePosition_id" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarSetCookiePosition'))); ?>">
-                    <input type='hidden' class="regular-text --color" id="intastellarCookieBannerColor_id" name="intastellarCookieBannerColor" value="<?php if (get_option('intastellarCookieBannerColor')) {
-                                                                                                                                                            echo esc_html(sanitize_text_field(get_option('intastellarCookieBannerColor')));
-                                                                                                                                                        } else {
-                                                                                                                                                            echo esc_html(sanitize_text_field(get_theme_mod('background_color')));
-                                                                                                                                                        } ?>">
-                    <input type="hidden" name="intastellarDisplayCookieAdvenced" id="intastellarDisplayCookieAdvenced" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarDisplayCookieAdvenced'))); ?>">
-                    <input type="hidden" name="intastellarDisplayCookieNoticeText" id="intastellarDisplayCookieNoticeText" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarDisplayCookieNoticeText'))); ?>">
-                    <input type="hidden" class="regular-text --color" id="intastellarCookieBanner-brandName" value="<?php if (get_option('intastellarCookieBanner-brandName')) {
-                                                                                                                        echo esc_html(sanitize_text_field(get_option('intastellarCookieBanner-brandName')));
-                                                                                                                    } else {
-                                                                                                                        echo esc_html(sanitize_text_field(get_bloginfo("name")));
-                                                                                                                    } ?>">
-                    <input type="hidden" name="intastellarBannerStyle" value="<?php if (get_option('intastellarBannerStyle')) {
-                                                                                    echo esc_html(sanitize_text_field(get_option('intastellarBannerStyle')));
-                                                                                } else {
-                                                                                    echo esc_html(sanitize_text_field("overlay"));
-                                                                                } ?>">
-                    <button type="submit" class="intastellarPluginSaveButton"><?php esc_html_e('Save changes', 'intastellar-gdpr-cookie-banner'); ?></button>
-                </form> -->
 
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
-            </div>
-        </section>
-    </section>
-<?php } ?>
-<?php
-function intastellarGDPRPrivacyPage()
-{
-    $checkbox = get_option('intastellarPrivacyLink-checkbox');
-    $plugin_version = get_plugin_data(__FILE__)['Version'];
-?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <section class="intastellarPluginGrid">
-
-            <div class="intastellarPluginContent">
-                <header class="intastellarPluginPage-header">
-                    <h3 class="intastellarPluginHeader__headline"><?php esc_html_e('Privacy Policy', 'intastellar-gdpr-cookie-banner'); ?></h3>
-                    <p><?php esc_html_e('Change your privacy link and choose whether to open it in a new window.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                </header>
-                <form method="post" action="options.php" enctype="multipart/form-data">
-                    <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
-                    <section id="privacy" class="intastellarPluginContent__items">
-                        <label for="intastellarPrivacyLink_id"><?php echo esc_html(__('URL to your Privacy Policy page*:', 'intastellar-gdpr-cookie-banner')); ?></label>
-                        <section>
-                            <input type='text' class="regular-text" id="intastellarPrivacyLink_id" name="intastellarPrivacyLink" required value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarPrivacyLink'))); ?>">
-                            <input type="checkbox" class="intastellarPluginContent__items-checkbox" id="intastellarPrivacyLink-checkbox" name="intastellarPrivacyLink-checkbox" value="true" <?php echo esc_html(sanitize_text_field(sanitize_text_field(($checkbox == 'true' ? 'checked="checked"' : '')))); ?>> <label for="intastellarPrivacyLink-checkbox"><?php esc_html_e('Open in new window', 'intastellar-gdpr-cookie-banner'); ?></label>
-                        </section>
-                    </section>
-                    <input type="hidden" id="intastellarSelectLanguage_id" name="intastellarSelectLanguage" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarSelectLanguage'))); ?>">
-                    <input type="hidden" id="intastellarSelectLanguage_id" name="intastellarSiteRoot" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarSiteRoot'))); ?>">
-                    <input type='hidden' class="regular-text --fullWidth" id="intastellarCustomIcon_id" name="intastellarCustomIcon" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarCustomIcon'))); ?>">
-                    <input type='hidden' class="regular-text --color" id="intastellarCookieBannerColor_id" name="intastellarCookieBannerColor" value="<?php if (get_option('intastellarCookieBannerColor')) {
-                                                                                                                                                            echo esc_html(sanitize_text_field(get_option('intastellarCookieBannerColor')));
-                                                                                                                                                        } else {
-                                                                                                                                                            echo esc_html(sanitize_text_field(get_theme_mod('background_color')));
-                                                                                                                                                        } ?>">
-                    <input type="hidden" name="intastellarSetCookiePosition" id="intastellarSetCookiePosition_id" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarSetCookiePosition'))); ?>">
-                    <input type="hidden" name="intastellarSiteRoot" id="intastellarSetCookiePosition_id" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarSiteRoot'))); ?>">
-                    <input type="hidden" class="regular-text --color" id="intastellarCookieBanner-brandName" value="<?php if (get_option('intastellarCookieBanner-brandName')) {
-                                                                                                                        echo esc_html(sanitize_text_field(get_option('intastellarCookieBanner-brandName')));
-                                                                                                                    } else {
-                                                                                                                        echo esc_html(sanitize_text_field(get_bloginfo("name")));
-                                                                                                                    } ?>">
-                    <input type="hidden" name="intastellarBannerStyle" value="<?php if (get_option('intastellarBannerStyle')) {
-                                                                                    echo esc_html(sanitize_text_field(get_option('intastellarBannerStyle')));
-                                                                                } else {
-                                                                                    echo esc_html(sanitize_text_field("overlay"));
-                                                                                } ?>">
-                    <input type="hidden" name="intastellarDisplayCookieAdvenced" id="intastellarDisplayCookieAdvenced" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarDisplayCookieAdvenced'))); ?>">
-                    <input type="hidden" name="intastellarDisplayCookieNoticeText" id="intastellarDisplayCookieNoticeText" value="<?php echo esc_attr(sanitize_text_field(get_option('intastellarDisplayCookieNoticeText'))); ?>">
-                    <button type="submit" class="intastellarPluginSaveButton"><?php esc_html_e('Save changes', 'intastellar-gdpr-cookie-banner'); ?></button>
-                </form>
-
-                <div class="intastellar-settings-page intastellar-cookie-table-shortcode">
-                    <header class="intastellarPluginPage-header" style="margin-top:2em;">
-                        <h3 class="intastellarPluginHeader__headline"><?php esc_html_e('Cookie Disclosure Table', 'intastellar-gdpr-cookie-banner'); ?></h3>
-                        <p><?php esc_html_e('Paste this shortcode into your privacy policy page to display a live cookie table for your domain.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                    </header>
-                    <?php
-                    $ics_domain = get_option('intastellarSiteRoot');
-                    if ( ! $ics_domain ) {
-                        $ics_domain = wp_parse_url( home_url(), PHP_URL_HOST );
-                    }
-                    $ics_domain = preg_replace( '#^https?://#i', '', (string) $ics_domain );
-                    $ics_domain = trim( $ics_domain, "/ \t\n\r" );
-                    $ics_shortcode = '[intastellar_cookie_table domain="' . esc_attr( $ics_domain ) . '"]';
-                    ?>
-                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                        <input type="text" class="regular-text" id="icsShortcodeField" value="<?php echo esc_attr( $ics_shortcode ); ?>" readonly style="font-family:monospace;min-width:340px;">
-                        <button type="button" class="button button-secondary" id="icsShortcodeCopy"><?php esc_html_e('Copy shortcode', 'intastellar-gdpr-cookie-banner'); ?></button>
-                        <span id="icsShortcodeCopied" style="display:none;color:#46b450;font-weight:600;"><?php esc_html_e('Copied!', 'intastellar-gdpr-cookie-banner'); ?></span>
-                    </div>
-                    <script>
-                    (function () {
-                        document.getElementById('icsShortcodeCopy').addEventListener('click', function () {
-                            var field = document.getElementById('icsShortcodeField');
-                            field.select();
-                            if (navigator.clipboard) {
-                                navigator.clipboard.writeText(field.value);
-                            } else {
-                                document.execCommand('copy');
-                            }
-                            var msg = document.getElementById('icsShortcodeCopied');
-                            msg.style.display = 'inline';
-                            setTimeout(function () { msg.style.display = 'none'; }, 2000);
-                        });
-                    })();
-                    </script>
-                </div>
-
-                <p><?php esc_html_e('You can also read the docs or download the newest version:', 'intastellar-gdpr-cookie-banner'); ?> <a href="https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs?utm_medium=wordpress_plugin&utm_source=<?php if (isset($_SERVER["HTTP_HOST"])) {
-                                                                                                                                                                                                                                                                    echo esc_url(sanitize_url(wp_unslash($_SERVER["HTTP_HOST"])));
-                                                                                                                                                                                                                                                                } ?>" target="_blank" rel="noopener"><?php esc_html_e('Intastellar Consents Solutions', 'intastellar-gdpr-cookie-banner'); ?></a></p>
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
-            </div>
-        </section>
-    </section>
-<?php } ?>
-<?php
-function intastellarCookieBranding()
+/**
+ * Brand color as a #rrggbb string (falls back to the theme background, then Intastellar gold).
+ */
+function intastellar_get_brand_color()
 {
     $brand_color = get_option('intastellarCookieBannerColor');
     if (empty($brand_color)) {
         $hex = get_theme_mod('background_color');
-        $brand_color = $hex ? '#' . ltrim($hex, '#') : '#c09f53';
+        $brand_color = $hex ? $hex : '#c09f53';
     }
-    if (strpos($brand_color, '#') !== 0) {
-        $brand_color = '#' . ltrim($brand_color, '#');
-    }
-    $logo_url = get_option('intastellarCustomIcon');
-    $brand_name = get_option('intastellarCookieBanner-brandName') ? get_option('intastellarCookieBanner-brandName') : get_bloginfo('name');
-?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <section class="intastellarPluginGrid">
-            <div class="intastellarPluginContent">
-                <header class="intastellarPluginPage-header">
-                    <h3 class="intastellarPluginHeader__headline"><?php esc_html_e('Branding', 'intastellar-gdpr-cookie-banner'); ?></h3>
-                </header>
+    return '#' . ltrim($brand_color, '#');
+}
 
-                <div class="intastellar-branding-page">
-                    <form method="post" action="options.php" enctype="multipart/form-data" class="intastellar-branding-page__form">
-                        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
-
-                        <div class="intastellar-branding-page__cards">
-                            <div class="intastellar-branding-page__card">
-                                <label for="intastellarCookieBanner-brandName" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Company name', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <input type="text" class="intastellar-branding-page__input" id="intastellarCookieBanner-brandName" name="intastellarCookieBanner-brandName" value="<?php echo esc_attr($brand_name); ?>" placeholder="<?php esc_attr_e('Your company name', 'intastellar-gdpr-cookie-banner'); ?>">
-                            </div>
-
-                            <div class="intastellar-branding-page__card">
-                                <label for="intastellarCookieBannerColor_id" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Brand color', 'intastellar-gdpr-cookie-banner'); ?></label>
-
-                                <div class="intastellar-branding-page__color-row">
-                                    <input type="color" class="intastellar-branding-page__preview-color" id="intastellarCookieBannerColor_id" name="intastellarCookieBannerColor" value="<?php echo esc_attr($brand_color); ?>">
-                                    <input type="text" class="intastellar-branding-page__color-hex" id="intastellarCookieBannerColorValue" value="<?php echo esc_attr($brand_color); ?>" maxlength="7">
-                                </div>
-                            </div>
-
-                            <div class="intastellar-branding-page__card">
-                                <label for="intastellarCustomIconButton" class="intastellar-settings-dashboard__card-label"><?php esc_html_e('Company logo', 'intastellar-gdpr-cookie-banner'); ?></label>
-                                <div class="intastellar-branding-page__card-preview">
-                                    <div class="intastellar-branding-page__preview-logo-wrap">
-                                        <?php if ($logo_url) : ?>
-                                            <img src="<?php echo esc_url($logo_url); ?>" alt="" class="intastellar-branding-page__preview-logo" id="intastellarCustomIconPreview">
-                                        <?php else : ?>
-                                            <span class="intastellar-branding-page__preview-no-logo" id="intastellarBrandingPreviewPlaceholder"><?php esc_html_e('No logo', 'intastellar-gdpr-cookie-banner'); ?></span>
-                                            <img src="" alt="" class="intastellar-branding-page__preview-logo" id="intastellarCustomIconPreview" style="display:none">
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                                <p class="intastellar-branding-page__hint"><?php esc_html_e('Recommended: max-width 200px, min-width 100px for near-square logos.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                                <input type="hidden" id="intastellarCustomIcon_id" name="intastellarCustomIcon" value="<?php echo esc_attr($logo_url ? $logo_url : ''); ?>">
-                                <button type="button" class="button" id="intastellarCustomIconButton"><?php esc_html_e('Select or Upload Logo', 'intastellar-gdpr-cookie-banner'); ?></button>
-                            </div>
-                        </div>
-
-                        <input type="hidden" id="intastellarPrivacyLink_id" name="intastellarPrivacyLink" value="<?php echo esc_attr(get_option('intastellarPrivacyLink')); ?>">
-                        <input type="hidden" id="intastellarSelectLanguage_id" name="intastellarSelectLanguage" value="<?php echo esc_attr(get_option('intastellarSelectLanguage')); ?>">
-                        <input type="hidden" name="intastellarSetCookiePosition" id="intastellarSetCookiePosition_id" value="<?php echo esc_attr(get_option('intastellarSetCookiePosition')); ?>">
-                        <input type="hidden" id="intastellarPrivacyLink-checkbox" name="intastellarPrivacyLink-checkbox" value="<?php echo esc_attr(get_option('intastellarPrivacyLink-checkbox')); ?>">
-                        <input type="hidden" name="intastellarDisplayCookieAdvenced" id="intastellarDisplayCookieAdvenced" value="<?php echo esc_attr(get_option('intastellarDisplayCookieAdvenced')); ?>">
-                        <input type="hidden" name="intastellarDisplayCookieNoticeText" id="intastellarDisplayCookieNoticeText" value="<?php echo esc_attr(get_option('intastellarDisplayCookieNoticeText')); ?>">
-                        <input type="hidden" name="intastellarSiteRoot" id="rootDomain" value="<?php echo esc_attr(get_option('intastellarSiteRoot')); ?>">
-                        <input type="hidden" name="intastellarBannerStyle" value="<?php echo esc_attr(get_option('intastellarBannerStyle') ? get_option('intastellarBannerStyle') : 'overlay'); ?>">
-                        <button type="submit" class="intastellarPluginSaveButton"><?php esc_html_e('Save changes', 'intastellar-gdpr-cookie-banner'); ?></button>
-                    </form>
-                </div>
-
-                <p class="intastellar-branding-page__footer"><?php esc_html_e('You can also read the docs or download the newest version:', 'intastellar-gdpr-cookie-banner'); ?> <a href="https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs?utm_medium=wordpress_plugin&utm_source=<?php echo esc_url(isset($_SERVER['HTTP_HOST']) ? sanitize_url(wp_unslash($_SERVER['HTTP_HOST'])) : ''); ?>" target="_blank" rel="noopener"><?php esc_html_e('Intastellar Consents Solutions', 'intastellar-gdpr-cookie-banner'); ?></a></p>
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
-            </div>
-        </section>
-    </section>
-<?php } ?>
-<?php
-function intastellarABTesting()
+/**
+ * Opening markup shared by all plugin admin pages.
+ *
+ * @param string $title       Page title.
+ * @param string $description Optional one-line description below the title.
+ */
+function intastellar_admin_page_open($title, $description = '')
 {
 ?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <section class="intastellarPluginGrid">
-            <div class="intastellarPluginContent">
-                <header class="intastellarPluginPage-header">
-                    <h3 class="intastellarPluginHeader__headline"><?php esc_html_e('A/B Testing', 'intastellar-gdpr-cookie-banner'); ?></h3>
-                    <p><?php esc_html_e('Test different banner variants to optimize consent rates and user experience.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                </header>
-                <div class="intastellar-ab-testing-page">
-                    <p><?php esc_html_e('A/B testing configuration will be available here.', 'intastellar-gdpr-cookie-banner'); ?></p>
-                    <form method="post" action="options.php" enctype="multipart/form-data">
-                        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
-                    </form>
+    <div class="intastellar-admin">
+        <?php include __DIR__ . '/intastellarGDPRAdminPanelHeader.php'; ?>
+        <main class="intastellar-admin__main">
+            <header class="intastellar-admin__page-header">
+                <h1 class="intastellar-admin__title"><?php echo esc_html($title); ?></h1>
+                <?php if ($description) : ?>
+                    <p class="intastellar-admin__description"><?php echo esc_html($description); ?></p>
+                <?php endif; ?>
+            </header>
+            <?php settings_errors(); ?>
+<?php
+}
+
+/**
+ * Closing markup shared by all plugin admin pages.
+ */
+function intastellar_admin_page_close()
+{
+    ?>
+        </main>
+        <?php include __DIR__ . '/intastellarGDPRAdminPanelFooter.php'; ?>
+    </div>
+<?php
+}
+
+/**
+ * Sticky save bar for settings forms.
+ */
+function intastellar_render_save_bar()
+{
+?>
+    <div class="intastellar-savebar">
+        <span class="intastellar-savebar__hint"><?php esc_html_e('Changes apply to your live banner after saving.', 'intastellar-gdpr-cookie-banner'); ?></span>
+        <button type="submit" class="intastellar-button intastellar-button--primary"><?php esc_html_e('Save changes', 'intastellar-gdpr-cookie-banner'); ?></button>
+    </div>
+<?php
+}
+
+/**
+ * Docs link shown at the bottom of settings pages.
+ */
+function intastellar_render_docs_note()
+{
+    $docs_url = add_query_arg(
+        array(
+            'utm_medium' => 'wordpress_plugin',
+            'utm_source' => wp_parse_url(home_url(), PHP_URL_HOST),
+        ),
+        'https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs'
+    );
+?>
+    <p class="intastellar-admin__note">
+        <?php esc_html_e('Need more control? Read the documentation:', 'intastellar-gdpr-cookie-banner'); ?>
+        <a href="<?php echo esc_url($docs_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('Intastellar Consents for WordPress', 'intastellar-gdpr-cookie-banner'); ?></a>
+    </p>
+<?php
+}
+
+function intastellarCookieSettings()
+{
+    $notice_text  = get_option('intastellarDisplayCookieNoticeText');
+    $placement    = get_option('intastellarSetCookiePosition');
+    $language     = get_option('intastellarSelectLanguage') ?: 'auto';
+    $banner_style = intastellar_sanitize_banner_style(get_option('intastellarBannerStyle', 'overlay'));
+    $cookie_list  = get_option('intastellarCookieList');
+    $nova_bg      = get_option('intastellarNovaBackgroundColor') ?: '#2b2a42';
+
+    intastellar_admin_page_open(
+        __('Banner Settings', 'intastellar-gdpr-cookie-banner'),
+        __('Choose how your consent banner looks and behaves for visitors.', 'intastellar-gdpr-cookie-banner')
+    );
+?>
+    <form method="post" action="options.php" class="intastellar-form">
+        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
+
+        <section class="intastellar-panel">
+            <header class="intastellar-panel__header">
+                <h2 class="intastellar-panel__title"><?php esc_html_e('Banner template', 'intastellar-gdpr-cookie-banner'); ?></h2>
+                <p class="intastellar-panel__description"><?php esc_html_e('Previews use your brand color. The live banner adapts to the visitor\'s screen size.', 'intastellar-gdpr-cookie-banner'); ?></p>
+            </header>
+
+            <div class="intastellar-templates" role="radiogroup" aria-label="<?php esc_attr_e('Banner template', 'intastellar-gdpr-cookie-banner'); ?>" style="--intastellar-brand: <?php echo esc_attr(intastellar_get_brand_color()); ?>; --intastellar-nova-bg: <?php echo esc_attr($nova_bg); ?>;">
+                <?php foreach (intastellar_banner_templates() as $key => $template) : ?>
+                    <label class="intastellar-template" for="intastellarBannerStyle-<?php echo esc_attr($key); ?>">
+                        <input type="radio" class="intastellar-template__input" name="intastellarBannerStyle" id="intastellarBannerStyle-<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($key); ?>" <?php checked($banner_style, $key); ?>>
+                        <span class="intastellar-template__preview intastellar-template__preview--<?php echo esc_attr(strtolower($key)); ?>" aria-hidden="true">
+                            <span class="intastellar-template__ui">
+                                <span class="intastellar-template__line"></span>
+                                <span class="intastellar-template__line intastellar-template__line--short"></span>
+                                <span class="intastellar-template__buttons">
+                                    <span class="intastellar-template__btn"></span>
+                                    <span class="intastellar-template__btn intastellar-template__btn--primary"></span>
+                                </span>
+                            </span>
+                        </span>
+                        <span class="intastellar-template__meta">
+                            <span class="intastellar-template__name">
+                                <?php echo esc_html($template['label']); ?>
+                                <?php if (! empty($template['badge'])) : ?>
+                                    <span class="intastellar-badge intastellar-badge--accent"><?php echo esc_html($template['badge']); ?></span>
+                                <?php endif; ?>
+                            </span>
+                            <span class="intastellar-template__description"><?php echo esc_html($template['description']); ?></span>
+                        </span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="intastellar-field intastellar-field--inline" data-intastellar-template-option="nova" <?php echo $banner_style === 'nova' ? '' : 'hidden'; ?>>
+                <label for="intastellarNovaBackgroundColor_id" class="intastellar-field__label"><?php esc_html_e('Nova card color', 'intastellar-gdpr-cookie-banner'); ?></label>
+                <div class="intastellar-color">
+                    <input type="color" class="intastellar-color__swatch" id="intastellarNovaBackgroundColor_id" name="intastellarNovaBackgroundColor" value="<?php echo esc_attr($nova_bg); ?>">
+                    <input type="text" class="intastellar-input intastellar-color__hex" value="<?php echo esc_attr($nova_bg); ?>" maxlength="7" aria-label="<?php esc_attr_e('Nova card color hex value', 'intastellar-gdpr-cookie-banner'); ?>" data-intastellar-color-for="intastellarNovaBackgroundColor_id">
                 </div>
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
+                <p class="intastellar-field__hint"><?php esc_html_e('Background of the Nova card. Text color switches automatically for contrast.', 'intastellar-gdpr-cookie-banner'); ?></p>
             </div>
         </section>
+
+        <section class="intastellar-panel">
+            <header class="intastellar-panel__header">
+                <h2 class="intastellar-panel__title"><?php esc_html_e('Behavior', 'intastellar-gdpr-cookie-banner'); ?></h2>
+            </header>
+            <div class="intastellar-fields">
+                <div class="intastellar-field">
+                    <label for="intastellarSetCookiePosition_id" class="intastellar-field__label"><?php esc_html_e('Placement', 'intastellar-gdpr-cookie-banner'); ?></label>
+                    <select name="intastellarSetCookiePosition" class="intastellar-input" id="intastellarSetCookiePosition_id">
+                        <option value="ltr" <?php selected($placement, 'ltr'); ?>><?php esc_html_e('Left', 'intastellar-gdpr-cookie-banner'); ?></option>
+                        <option value="rtl" <?php selected($placement, 'rtl'); ?>><?php esc_html_e('Right', 'intastellar-gdpr-cookie-banner'); ?></option>
+                    </select>
+                </div>
+
+                <div class="intastellar-field">
+                    <label for="intastellarSelectLanguage_id" class="intastellar-field__label"><?php esc_html_e('Language', 'intastellar-gdpr-cookie-banner'); ?></label>
+                    <select id="intastellarSelectLanguage_id" class="intastellar-input" name="intastellarSelectLanguage">
+                        <?php foreach (intastellar_banner_languages() as $value => $label) : ?>
+                            <option value="<?php echo esc_attr($value); ?>" <?php selected($language, $value); ?>><?php echo esc_html($label); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="intastellar-field">
+                    <label for="rootDomain" class="intastellar-field__label"><?php esc_html_e('Main domain', 'intastellar-gdpr-cookie-banner'); ?></label>
+                    <input type="text" name="intastellarSiteRoot" class="intastellar-input" id="rootDomain" value="<?php echo esc_attr(get_option('intastellarSiteRoot') ?: wp_parse_url(home_url(), PHP_URL_HOST)); ?>" placeholder="example.com">
+                </div>
+
+                <fieldset class="intastellar-field">
+                    <legend class="intastellar-field__label"><?php esc_html_e('Display cookie notice text', 'intastellar-gdpr-cookie-banner'); ?></legend>
+                    <div class="intastellar-segmented">
+                        <label class="intastellar-segmented__option">
+                            <input type="radio" name="intastellarDisplayCookieNoticeText" value="true" <?php checked($notice_text, 'true'); ?>>
+                            <span><?php esc_html_e('Yes', 'intastellar-gdpr-cookie-banner'); ?></span>
+                        </label>
+                        <label class="intastellar-segmented__option">
+                            <input type="radio" name="intastellarDisplayCookieNoticeText" value="false" <?php checked($notice_text !== 'true'); ?>>
+                            <span><?php esc_html_e('No', 'intastellar-gdpr-cookie-banner'); ?></span>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </section>
+
+        <section class="intastellar-panel">
+            <header class="intastellar-panel__header">
+                <h2 class="intastellar-panel__title"><label for="cookieList"><?php esc_html_e('Strictly Necessary Cookies', 'intastellar-gdpr-cookie-banner'); ?></label></h2>
+                <p class="intastellar-panel__description"><?php esc_html_e('These cookies are always set and cannot be disabled because they are required for core functionality. Comma-separated or one per line.', 'intastellar-gdpr-cookie-banner'); ?></p>
+            </header>
+            <textarea name="intastellarCookieList" id="cookieList" class="intastellar-input intastellar-input--textarea" rows="5" placeholder="cookie1, cookie2, cookie3"><?php echo esc_textarea($cookie_list); ?></textarea>
+        </section>
+
+        <?php
+    intastellar_render_hidden_option_fields(array(
+        'intastellarBannerStyle',
+        'intastellarNovaBackgroundColor',
+        'intastellarSetCookiePosition',
+        'intastellarSelectLanguage',
+        'intastellarSiteRoot',
+        'intastellarDisplayCookieNoticeText',
+        'intastellarCookieList',
+    ));
+    intastellar_render_save_bar();
+    ?>
+    </form>
+<?php
+    intastellar_render_docs_note();
+    intastellar_admin_page_close();
+}
+
+function intastellarGDPRSettingsForm()
+{
+    $plugin_version = intastellar_plugin_version();
+    if ($plugin_version && $plugin_version !== get_option('intastellarPluginVersion')) {
+        update_option('intastellarPluginVersion', $plugin_version);
+    }
+
+    intastellar_admin_page_open(
+        __('Dashboard', 'intastellar-gdpr-cookie-banner'),
+        __('An overview of your consent banner and compliance setup.', 'intastellar-gdpr-cookie-banner')
+    );
+    if (function_exists('intastellar_wc_render_dashboard_notice')) {
+        intastellar_wc_render_dashboard_notice();
+    }
+    intastellar_dashboard_render();
+    intastellar_admin_page_close();
+}
+
+function intastellarGDPRPrivacyPage()
+{
+    $checkbox = get_option('intastellarPrivacyLink-checkbox');
+
+    $ics_domain = get_option('intastellarSiteRoot');
+    if (! $ics_domain) {
+        $ics_domain = wp_parse_url(home_url(), PHP_URL_HOST);
+    }
+    $ics_domain = preg_replace('#^https?://#i', '', (string) $ics_domain);
+    $ics_domain = trim($ics_domain, "/ \t\n\r");
+    $ics_shortcode = '[intastellar_cookie_table domain="' . esc_attr($ics_domain) . '"]';
+
+    intastellar_admin_page_open(
+        __('Privacy Policy', 'intastellar-gdpr-cookie-banner'),
+        __('The banner only appears once a valid privacy policy URL is set.', 'intastellar-gdpr-cookie-banner')
+    );
+?>
+    <form method="post" action="options.php" class="intastellar-form">
+        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
+        <section class="intastellar-panel">
+            <header class="intastellar-panel__header">
+                <h2 class="intastellar-panel__title"><?php esc_html_e('Privacy policy link', 'intastellar-gdpr-cookie-banner'); ?></h2>
+            </header>
+            <div class="intastellar-field">
+                <label for="intastellarPrivacyLink_id" class="intastellar-field__label"><?php esc_html_e('URL to your Privacy Policy page', 'intastellar-gdpr-cookie-banner'); ?> <span aria-hidden="true">*</span></label>
+                <input type="url" class="intastellar-input" id="intastellarPrivacyLink_id" name="intastellarPrivacyLink" required placeholder="https://example.com/privacy-policy" value="<?php echo esc_attr(get_option('intastellarPrivacyLink')); ?>">
+                <p class="intastellar-field__hint" id="intastellarPrivacyLinkHint" hidden><?php esc_html_e('This doesn\'t look like a privacy or cookie policy URL. Double-check the link.', 'intastellar-gdpr-cookie-banner'); ?></p>
+            </div>
+            <label class="intastellar-check">
+                <input type="checkbox" id="intastellarPrivacyLink-checkbox" name="intastellarPrivacyLink-checkbox" value="true" <?php checked($checkbox, 'true'); ?>>
+                <span><?php esc_html_e('Open in new window', 'intastellar-gdpr-cookie-banner'); ?></span>
+            </label>
+        </section>
+        <?php
+    intastellar_render_hidden_option_fields(array('intastellarPrivacyLink', 'intastellarPrivacyLink-checkbox'));
+    intastellar_render_save_bar();
+    ?>
+    </form>
+
+    <section class="intastellar-panel">
+        <header class="intastellar-panel__header">
+            <h2 class="intastellar-panel__title"><?php esc_html_e('Cookie Disclosure Table', 'intastellar-gdpr-cookie-banner'); ?></h2>
+            <p class="intastellar-panel__description"><?php esc_html_e('Paste this shortcode into your privacy policy page to display a live cookie table for your domain.', 'intastellar-gdpr-cookie-banner'); ?></p>
+        </header>
+        <div class="intastellar-copy">
+            <input type="text" class="intastellar-input intastellar-input--code" id="icsShortcodeField" value="<?php echo esc_attr($ics_shortcode); ?>" readonly aria-label="<?php esc_attr_e('Cookie table shortcode', 'intastellar-gdpr-cookie-banner'); ?>">
+            <button type="button" class="intastellar-button" id="icsShortcodeCopy" data-copied-label="<?php esc_attr_e('Copied!', 'intastellar-gdpr-cookie-banner'); ?>"><?php esc_html_e('Copy shortcode', 'intastellar-gdpr-cookie-banner'); ?></button>
+        </div>
     </section>
-<?php }
+<?php
+    intastellar_render_docs_note();
+    intastellar_admin_page_close();
+}
+
+function intastellarCookieBranding()
+{
+    $brand_color = intastellar_get_brand_color();
+    $logo_url = get_option('intastellarCustomIcon');
+    $brand_name = get_option('intastellarCookieBanner-brandName') ?: get_bloginfo('name');
+
+    intastellar_admin_page_open(
+        __('Branding', 'intastellar-gdpr-cookie-banner'),
+        __('Make the banner feel like part of your site.', 'intastellar-gdpr-cookie-banner')
+    );
+?>
+    <form method="post" action="options.php" class="intastellar-form">
+        <?php settings_fields('intastellar-gdpr-cookie-banner_plugin_options-group'); ?>
+        <section class="intastellar-panel">
+            <div class="intastellar-fields">
+                <div class="intastellar-field">
+                    <label for="intastellarCookieBanner-brandName" class="intastellar-field__label"><?php esc_html_e('Company name', 'intastellar-gdpr-cookie-banner'); ?></label>
+                    <input type="text" class="intastellar-input" id="intastellarCookieBanner-brandName" name="intastellarCookieBanner-brandName" value="<?php echo esc_attr($brand_name); ?>" placeholder="<?php esc_attr_e('Your company name', 'intastellar-gdpr-cookie-banner'); ?>">
+                </div>
+
+                <div class="intastellar-field">
+                    <label for="intastellarCookieBannerColor_id" class="intastellar-field__label"><?php esc_html_e('Brand color', 'intastellar-gdpr-cookie-banner'); ?></label>
+                    <div class="intastellar-color">
+                        <input type="color" class="intastellar-color__swatch" id="intastellarCookieBannerColor_id" name="intastellarCookieBannerColor" value="<?php echo esc_attr($brand_color); ?>">
+                        <input type="text" class="intastellar-input intastellar-color__hex" value="<?php echo esc_attr($brand_color); ?>" maxlength="7" aria-label="<?php esc_attr_e('Brand color hex value', 'intastellar-gdpr-cookie-banner'); ?>" data-intastellar-color-for="intastellarCookieBannerColor_id">
+                    </div>
+                </div>
+
+                <div class="intastellar-field intastellar-field--wide">
+                    <span class="intastellar-field__label" id="intastellarLogoLabel"><?php esc_html_e('Company logo', 'intastellar-gdpr-cookie-banner'); ?></span>
+                    <div class="intastellar-logo">
+                        <div class="intastellar-logo__preview">
+                            <img src="<?php echo esc_url($logo_url); ?>" alt="" id="intastellarCustomIconPreview" <?php echo $logo_url ? '' : 'hidden'; ?>>
+                            <span class="intastellar-logo__empty" id="intastellarBrandingPreviewPlaceholder" <?php echo $logo_url ? 'hidden' : ''; ?>><?php esc_html_e('No logo', 'intastellar-gdpr-cookie-banner'); ?></span>
+                        </div>
+                        <div class="intastellar-logo__actions">
+                            <button type="button" class="intastellar-button" id="intastellarCustomIconButton" aria-describedby="intastellarLogoLabel"><?php esc_html_e('Select or Upload Logo', 'intastellar-gdpr-cookie-banner'); ?></button>
+                            <button type="button" class="intastellar-button intastellar-button--ghost" id="intastellarCustomIconRemove" <?php echo $logo_url ? '' : 'hidden'; ?>><?php esc_html_e('Remove', 'intastellar-gdpr-cookie-banner'); ?></button>
+                            <p class="intastellar-field__hint"><?php esc_html_e('Recommended: max-width 200px, min-width 100px for near-square logos.', 'intastellar-gdpr-cookie-banner'); ?></p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="intastellarCustomIcon_id" name="intastellarCustomIcon" value="<?php echo esc_attr($logo_url); ?>">
+                </div>
+            </div>
+        </section>
+        <?php
+    intastellar_render_hidden_option_fields(array('intastellarCookieBanner-brandName', 'intastellarCookieBannerColor', 'intastellarCustomIcon'));
+    intastellar_render_save_bar();
+    ?>
+    </form>
+<?php
+    intastellar_render_docs_note();
+    intastellar_admin_page_close();
+}
+
 function intastellarCookieHelp()
 {
-    $plugin_version = get_plugin_data(__FILE__)['Version'];
-?>
-    <section class="intastellarPluginContent">
-        <?php include("intastellarGDPRAdminPanelHeader.php"); ?>
-        <section class="intastellarPluginGrid">
+    $links = array(
+        array(
+            'url'         => 'https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs',
+            'title'       => __('Official Documentation', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Setup guides, script blocking and Google Consent Mode.', 'intastellar-gdpr-cookie-banner'),
+        ),
+        array(
+            'url'         => 'https://support.intastellarsolutions.com/cookie-solutions/faq',
+            'title'       => __('Official FAQs', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Answers to the most common questions.', 'intastellar-gdpr-cookie-banner'),
+        ),
+        array(
+            'url'         => 'https://developers.intastellarsolutions.com/feedback?plugin=GDPR%20Cookiebanner%20for%20Wordpress',
+            'title'       => __('Send Feedback', 'intastellar-gdpr-cookie-banner'),
+            'description' => __('Report a bug or suggest a feature.', 'intastellar-gdpr-cookie-banner'),
+        ),
+    );
 
-            <div class="intastellarPluginContent">
-                <h1><?php esc_html_e('Help', 'intastellar-gdpr-cookie-banner'); ?></h1>
-                <p><?php esc_html_e('Documentation and FAQs to help you get started:', 'intastellar-gdpr-cookie-banner'); ?></p>
-                <ul>
-                    <li><a href="https://developers.intastellarsolutions.com/cookie-solutions/docs/wordpress-docs" target="_blank" rel="noopener"><?php esc_html_e('Official Documentation', 'intastellar-gdpr-cookie-banner'); ?></a></li>
-                    <li><a href="https://support.intastellarsolutions.com/cookie-solutions/faq" target="_blank" rel="noopener"><?php esc_html_e('Official FAQs', 'intastellar-gdpr-cookie-banner'); ?></a></li>
-                </ul>
-                <?php include("intastellarGDPRAdminPanelFooter.php"); ?>
-            </div>
-        </section>
-    </section>
-<?php } ?>
+    intastellar_admin_page_open(
+        __('Help', 'intastellar-gdpr-cookie-banner'),
+        __('Documentation and FAQs to help you get started:', 'intastellar-gdpr-cookie-banner')
+    );
+?>
+    <div class="intastellar-cards">
+        <?php foreach ($links as $link) : ?>
+            <a class="intastellar-card intastellar-card--link" href="<?php echo esc_url($link['url']); ?>" target="_blank" rel="noopener">
+                <span class="intastellar-card__value"><?php echo esc_html($link['title']); ?></span>
+                <span class="intastellar-card__text"><?php echo esc_html($link['description']); ?></span>
+                <span class="intastellar-card__action"><?php esc_html_e('Open', 'intastellar-gdpr-cookie-banner'); ?> &rarr;</span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+<?php
+    intastellar_admin_page_close();
+}

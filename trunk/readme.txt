@@ -1,164 +1,163 @@
 === Intastellar Consents – GDPR Cookie Banner & Google Consent Mode ===
+Contributors: intastellar
+Tags: gdpr, cookie banner, cookie consent, google consent mode, ccpa
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.8.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-License:            GPL v2 or later
-License URI:        https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag:         3.7.2
-Tested up to:       7.0.0
-Contributors:       intastellar
-Requires at least:  5.8
-Requires PHP:       7.4
-Plugin URI:         https://www.intastellarsolutions.com/solutions/cookie-consents
-Author:             Intastellar Solutions
-Author URI:         https://www.intastellarsolutions.com
-Description:        Free GDPR, CCPA, LGPD, POPIA cookie banner for WordPress. Automatically block tracking scripts and support Google Consent Mode.
-Version:            3.7.2
-Text Domain:        intastellar-gdpr-cookie-banner
-Domain Path:        /languages
-Tags: gdpr, wordpress cookie consent, cookie banner, google consent mode, consent mode v2
-
-= Short Description =
-Free GDPR, CCPA, LGPD, POPIA cookie banner for WordPress. Automatically block tracking scripts and support Google Consent Mode.
+Free GDPR, CCPA, LGPD and POPIA cookie banner. Blocks tracking scripts until consent and supports Google Consent Mode v2.
 
 == Description ==
-[Intastellar Consents](https://www.intastellarsolutions.com/solutions/cookie-consents) allows you to display a compliant cookie consent banner on your WordPress website and block non-essential scripts until consent is given.
 
-Intastellar Consents supports out of the box the following compliance laws:
-- GDPR
-- ePrivacy Directive
-- CCPA / CPRA
-- LGPD in Brazil
-- POPIA in South Africa
+[Intastellar Consents](https://www.intastellarsolutions.com/solutions/cookie-consents) shows a compliant cookie consent banner on your WordPress site and blocks non-essential scripts until your visitors say yes. Install it, add your privacy policy link, and the banner is live.
 
-The plugin integrates seamlessly by loading the Intastellar Consents script and handling consent logic centrally, ensuring consistent behavior across pages.
+The banner adapts to where your visitors are:
 
-== Google Consent Mode ==
-Intastellar Consents supports Google Consent Mode, allowing Google Analytics and Google Ads
-to adapt their behavior based on user consent while preventing tracking cookies before consent.
+* **GDPR and ePrivacy** (EU, UK, Switzerland): nothing non-essential runs before consent.
+* **CCPA / CPRA** (California): adds the "Do Not Sell My Personal Information" option.
+* **LGPD** (Brazil) and **POPIA** (South Africa).
 
-Consent signals are updated dynamically when users change their preferences.
+= Five banner templates =
 
-== Key Features ==
-- GDPR & ePrivacy compliant consent banner
-- Google Consent Mode support (advanced setups included)
-- CCPA / CPRA support with “Do Not Sell My Personal Information” option
-- Blocks marketing and analytics scripts until consent is granted
-- Lightweight, minimal performance impact
-- Customizable look and feel to match your brand
-- Multi-language support based on site language
-- Easy plugin install or single-script integration
-- Hosted securely in the EU
-- Compatible with Google Analytics, Meta Pixel, Microsoft UET/Clarity, HubSpot, and others
-- Support for LGPD in Brazil and POPIA in South Africa
+Pick the look in **Banner Settings** and see a live preview in your brand color:
 
-== Supported WordPress Languages ==
-The full plugin admin (Settings, Branding, Intro, Privacy, Help, and the “Ask for review” prompt) is translated into the following languages. Set your site or admin language in **Settings → General** (or your user profile language for the admin) to use them.
+* **Classic:** a centered card with your logo over a dimmed page.
+* **Banner:** a full-width bar at the bottom.
+* **Banner V2:** a floating card with category toggles.
+* **Nova:** a floating dark card with a color you choose.
+* **Premium:** a centered dialog tinted with your brand color.
 
-- English (default)
-- Danish (Dansk)
-- German (Deutsch)
-- French (Français)
-- Spanish (Español)
-- Italian (Italiano)
-- Dutch (Nederlands)
-- Polish (Polski)
-- Portuguese – Portugal (Português)
-- Japanese (日本語)
+Add your company name, logo and brand color under **Branding**, and choose the banner language or let it follow each visitor's browser.
 
-== Translations ==
-* **Plugin admin:** The list above is built into the plugin; no extra setup is needed. Just set your WordPress or user language and the admin will appear in that language.
-* **This page (WordPress.org):** To have the plugin description and this readme shown in more languages on the WordPress.org plugin page, translators can contribute at **translate.wordpress.org** → project **wp-plugins/intastellar-gdpr-cookie-banner**. Approved translations there are used for the plugin’s landing page and for automatic language-pack updates.
+= Google Consent Mode v2 =
+
+Google Analytics, Google Ads and Google Tag Manager receive Consent Mode v2 signals that are updated the moment a visitor changes their choice.
+
+= Works with your other plugins =
+
+* **WP Consent API:** the plugin registers as your consent provider and passes every choice on, so plugins that ask the WP Consent API (Site Kit, WooCommerce and others) respect it.
+* **WooCommerce:** cart and checkout keep working whatever visitors choose. If order attribution would set its tracking cookies before consent, the plugin tells you and installs the WP Consent API for you in one click.
+* Google Analytics, Google Tag Manager, Meta Pixel, Microsoft Clarity and UET, HubSpot, Matomo and more are blocked until consent.
+
+= Cookie table for your privacy policy =
+
+Copy the `[intastellar_cookie_table]` shortcode from the Privacy Policy tab into your privacy policy. It shows the cookies found on your domain, grouped by category, and stays up to date.
+
+= Free, with optional paid features =
+
+The cookie banner, all templates, Google Consent Mode, script blocking, the cookie table and every setting in this plugin are free, with no limit on visitors.
+
+Two features use your Intastellar account and are part of the paid Intastellar Consents plans. Sign in on the **Account** tab to use them:
+
+* **Consent log** (Personal plan and up): every consent decision on your site with date, choice, categories, regulation and country. Filter it and export it as CSV as proof of consent.
+* **A/B testing** (Starter plan and up): test a second banner variant against your current one, see which gets more consent, and apply the winner in one click.
+
+Signing in is optional. Without an account the banner works exactly the same. See [plans and prices](https://intastellar.eu/pricing).
+
+= Translated =
+
+The plugin admin is fully translated into Danish, Dutch, French, German, Italian, Polish, Portuguese (Portugal) and Spanish, and follows your WordPress language. The banner itself speaks many more languages.
 
 == Installation ==
-1. Go to Plugins → Add New in your WordPress dashboard
-2. Search for “Intastellar Consents"
-3. Click Install Now
-4. Activate the plugin
-5. Go to Settings → Intastellar Consents
-6. Configure the privacy policy URL and language
-7. The cookie banner will appear automatically on your site
 
-== Who Is This Plugin For? ==
-- Small business websites
-- Freelancers and agencies building WordPress sites
-- Developers who want a clean consent solution
-- Website owners who don’t want enterprise-level CMP complexity
-- Anyone tired of bloated cookie plugins
-- Agencies managing multiple client sites that need a consistent consent solution
-- WordPress developers looking for a lightweight and easy-to-use consent solution
-
-== How It Works ==
-Intastellar Consents loads a secure script that:
-1. Detects visitors’ region and initializes consent defaults (GDPR, CCPA, etc.)
-2. Prevents non-essential scripts from firing until consent is given
-3. Applies Google Consent Mode signals based on user consent
-4. Ensures personalized banner presentation via multi-language detection
-5. Fires permitted scripts only after valid consent
-This approach helps you balance privacy compliance with data insights, especially for analytics and ads platforms.
-
-== GDPR & Privacy Compliance ==
-Intastellar Consents is built with GDPR principles in mind:
-
-- Consent before non-essential cookies
-- Clear and explicit user choice
-- No pre-checked consent
-- No user profiling by the plugin itself
-- Consent handling aligned with GDPR and ePrivacy Directive
-
-Intastellar Consents does not claim to provide full legal compliance on its own.
-
-== Privacy & Data Handling ==
-The plugin itself does not store personal data on the WordPress site.
-Consent logic is handled via Intastellar Consents’ infrastructure.
-
-**Note:** Website owners remain responsible for ensuring their overall site configuration, cookie usage, and privacy policy are GDPR-compliant.
-
-
-== External Resources ==
-The plugin loads the following external resources which are required for the consent banner to function:
-JavaScript from:
-https://consents.cdn.intastellarsolutions.com
-CSS styling from:
-https://downloads.intastellarsolutions.com
-The banner and consent management logic run from these hosted resources.
-Without these external files, the plugin will not display or function properly.
-No personal data or WordPress user information is sent to these domains simply by loading the script.
-
-No tracking, analytics, or marketing cookies are set by these resources before user consent is given.
-
-Why are external resources required?
-The consent system is centrally maintained so updates to compliance rules, UI, and consent logic can be rolled out without requiring site owners to manually update the plugin.
-
-You can find the service on our website: [https://www.intastellarsolutions.com/solutions/cookie-consents](https://www.intastellarsolutions.com/solutions/cookie-consents)
-Find the privacy policy here: [https://www.intastellarsolutions.com/about/legal/privacy](https://www.intastellarsolutions.com/about/legal/privacy)
-Find the terms of service here: [https://www.intastellarsolutions.com/about/legal/terms](https://www.intastellarsolutions.com/about/legal/terms)
-
+1. In your WordPress dashboard, go to **Plugins → Add New**.
+2. Search for "Intastellar Consents", click **Install Now**, then **Activate**.
+3. Open **Intastellar CMP** in the admin menu.
+4. On the **Privacy Policy** tab, add the link to your privacy policy. The banner appears on your site as soon as it is saved.
+5. Optional: choose a template in **Banner Settings** and your logo and color in **Branding**.
 
 == Frequently Asked Questions ==
+
 = Does this plugin make my site GDPR compliant? =
-It helps you meet GDPR requirements for cookie consent, script blocking, and consent signals. Full compliance also depends on how other tools on your site are configured.
 
-= Does it support Google Consent Mode? =
-Yes. The plugin emits consent signals compatible with Google Consent Mode and related integrations.
+It covers the cookie side: consent before non-essential cookies, no pre-ticked boxes, script blocking and consent signals for Google. Full compliance also depends on your privacy policy and how your other tools are set up.
 
-= What about CCPA/CPRA? =
-Visitors from California see an additional “Do Not Sell My Personal Information” option. If selected, consent signals are adjusted automatically.
+= Is it free? =
 
-= Is this plugin free? =
-Yes. The core cookie banner and consent handling are free. Upgrades to full consent management features are optional.
+Yes. The banner and all its settings are free, with no visitor limit. Only the consent log and A/B testing need a paid Intastellar Consents plan, and you can use the plugin without an Intastellar account.
 
-= Can I customize the banner’s appearance? =
-Yes. Custom colors and layout options let you match your website’s style.
+= Why doesn't the banner show up? =
 
-= How do I change the placement of the banner? =
-You can change the placement of the banner by going to the settings page and choosing a placement.
+The banner only appears once a privacy policy URL is set on the **Privacy Policy** tab. Also check that the **Main domain** in Banner Settings matches your site's domain.
+
+= Does it work with WooCommerce? =
+
+Yes. WooCommerce's own cookies for the cart and checkout are treated as necessary, so the shop keeps working. WooCommerce's order attribution only waits for marketing consent when the free WP Consent API plugin is active; the Dashboard tab tells you if it is missing and can install it for you.
+
+= Does it support Google Consent Mode v2? =
+
+Yes, including the ad_user_data and ad_personalization signals. Signals are updated as soon as a visitor changes their choice.
+
+= What about CCPA / CPRA? =
+
+Visitors from California see a "Do Not Sell My Personal Information" option, and consent signals are adjusted when they use it.
+
+= Can I prove that visitors consented? =
+
+Yes, with the consent log (Personal plan and up). It lists every decision for your domain, and you can export it as CSV.
+
+= Where is the consent data stored? =
+
+Consent decisions are stored by Intastellar, hosted in the EU. The plugin itself stores no visitor data in your WordPress database; A/B testing only keeps anonymous counts per variant.
+
+== Privacy & Data Handling ==
+
+The plugin stores no personal data of your visitors in your WordPress database. Consent decisions are handled and stored by Intastellar Consents.
+
+Website owners remain responsible for their overall site configuration, cookie usage and privacy policy.
+
+== External services ==
+
+This plugin relies on the Intastellar Consents service, operated by Intastellar Solutions, International. [Terms of service](https://www.intastellarsolutions.com/about/legal/terms) · [Privacy policy](https://www.intastellarsolutions.com/about/legal/privacy)
+
+**The cookie banner (every visitor, every page):** the banner script is loaded from https://consents.cdn.intastellarsolutions.com and its styles from https://downloads.intastellarsolutions.com. The banner records each visitor's consent decision with Intastellar, which is what makes the consent log possible. No tracking, analytics or marketing cookies are set before consent.
+
+**Cookie table (only on pages with the [intastellar_cookie_table] shortcode):** WordPress asks https://www.intastellarconsents.com/api/cookie-banner for the cookie list of the domain in the shortcode, and caches it for 2 hours.
+
+**Intastellar account (optional, only when you use the Account tab):**
+
+* Opening the Account tab while not signed in loads the "Sign in with Intastellar" script from https://account.api.intastellarsolutions.com. Signing in happens in a window on https://www.intastellaraccounts.com; your password never reaches WordPress.
+* After you sign in, WordPress checks the sign-in with https://apis.intastellaraccounts.com and stores the sign-in token (encrypted), your name, email address and profile picture URL in your WordPress database. The sign-in is checked again about every 12 hours.
+* Organisation and plan: WordPress asks https://apis.intastellarsolutions.com/analytics/settings/getOrganisation for your organisations (sending your sign-in token and email address) and https://www.intastellarconsents.com/api/billing-subscription for the plan of the selected organisation (sending your sign-in token and the organisation ID). This happens when you open the Account tab and about every 12 hours.
+* Consent log: when you open the Consent log tab, WordPress requests your site's consent decisions from https://apis.intastellarsolutions.com/cmp/consent-log, sending your sign-in token, your Intastellar user ID and email address, the selected organisation, your site's domain and the selected date range. The decisions are shown to you and, if you export them, written to a CSV file; they are not stored in WordPress.
+* Signing out or deleting the plugin removes all of this from your WordPress database.
 
 == Screenshots ==
-1. The main dashboard of the plugin, where you can see the status of your site's GDPR compliance.
-2. The branding menu, where you can choose your logo and brand color.
-3. The settings page: placement, cookie notice text, fullscreen mode, and language.
-4. The dashboard widget showing consent status at a glance.
+
+1. The Dashboard tab: banner status, domain, language and privacy policy at a glance.
+2. Branding: company name, logo and brand color.
+3. Banner Settings: template, placement, language and cookie notice text.
+4. The Consent Status widget on the WordPress dashboard.
 
 == Changelog ==
+= 3.8.0 =
+* Tested with WordPress 7.2.
+* New banner templates: Nova (floating dark card with a configurable card color) and Premium (centered dialog tinted with your brand color).
+* New: A/B testing (Intastellar Consents Starter plan and up; sign in on the Account tab). Test a second banner variant (template, placement, notice text) against your current banner, choose the traffic split, see accept rates per variant with statistical confidence, and apply the winner in one click. Results are anonymous per-session counts; no cookies or personal data are stored.
+* Translations: the whole plugin is now fully translated into Danish, German, Spanish, French, Italian, Dutch, Polish and Portuguese (Portugal), including the new A/B testing and banner template screens.
+* Fix: Bundled translations were never loaded because the language files used a different name than the plugin's text domain.
+* Saving indicator: the clicked button shows a spinner and all buttons are disabled while settings are being saved, preventing double submits.
+* New: Consent log tab. See every consent decision on your site as recorded by Intastellar (date, decision, accepted categories, regulation, country, pseudonymous visitor ID), filter by date range and bots, and export it as CSV as proof of consent. Requires signing in with your Intastellar account and an Intastellar Consents plan that includes the consent log (Personal or higher); the banner itself stays free.
+* New: Account tab. Sign in with your Intastellar account ("Sign in with Intastellar") to see your organisation and Intastellar Consents plan and to use the consent log and A/B testing. Signing in is optional; the banner works the same without it.
+* Fix: Plugin data is now removed when the plugin is deleted (the uninstall routine was in the wrong folder and never ran). It now also removes A/B test results and the account connection.
+* WooCommerce: the Dashboard tab and the dashboard widget warn when WooCommerce order attribution would set its tracking cookies (sbjs_) before consent because the WP Consent API plugin is missing, with a button to install or activate it. With the WP Consent API active, order attribution waits for your visitors' marketing consent.
+* Security: Intastellar sign-in and site tokens are stored encrypted (AES-256-GCM, keyed from wp-config.php), so a copy of the database alone cannot be used to access your Intastellar account.
+* Security: Stricter validation of banner settings (placement, language, notice text, domain and cookie list accept only valid values) and stricter escaping of the banner configuration printed on your pages.
+* Security: The activation redirect only runs for administrators, never during AJAX or cron requests.
+* Fix: Logo, privacy policy and CCPA links with query strings are no longer changed when saved.
+* Fix: The cookie table shortcode no longer slows pages down when the Intastellar API is unreachable (shorter timeout, failures remembered for 5 minutes).
+* New Intastellar Consents logo in the admin.
+* Redesigned admin: new header and navigation, card-based settings, visual banner template picker with live brand-color previews, sticky save bar.
+* Branding: logo can now be removed again; media picker only shows images.
+* Fix: Company name and "Open in new window" for the privacy link are now saved correctly.
+* Fix: Saving one settings page no longer resets CCPA and other settings managed elsewhere.
+* Fix: Broken logo in the admin header and wrong year in the admin footer.
+* Fix: Plugin version is read from the main plugin file (assets were cache-busted with an empty version).
+* Removed debug logging, console output and an outdated external version check from the admin.
+* Admin scripts no longer rely on deprecated jQuery shorthands (clean with jQuery Migrate 3.6 in WordPress 7.2).
 = 3.7.2 =
 Added cookie disclosure table shortcode [intastellar_cookie_table domain="example.com"]. Copy the shortcode directly from the Privacy Policy admin page to embed a live cookie table in your privacy policy.
 = 3.7.1 =
@@ -227,6 +226,8 @@ Added a source parameter to the script to find out, which plugin source the outg
 Created the plugins menu as well as the settings page and the plugin in itself.
 
 == Upgrade Notice ==
+= 3.8.0 =
+Redesigned admin, Nova and Premium templates, full translations, optional Intastellar account with consent log and A/B testing, WooCommerce check and security hardening. Tested with WordPress 7.2.
 = 3.7.2 =
 New: Cookie disclosure table shortcode for your privacy policy page.
 = 3.6.0 =

@@ -20,7 +20,11 @@ if ( ! function_exists( 'ics_cookie_table_shortcode' ) ) {
         $data = ics_fetch_cookie_data( $domain );
 
         if ( is_wp_error( $data ) || empty( $data['categories'] ) ) {
-            return '<p class="ics-error">Cookie data for <strong>' . esc_html( $domain ) . '</strong> could not be loaded.</p>';
+            return '<p class="ics-error">' . sprintf(
+                /* translators: %s: domain name */
+                esc_html__( 'Cookie data for %s could not be loaded.', 'intastellar-gdpr-cookie-banner' ),
+                '<strong>' . esc_html( $domain ) . '</strong>'
+            ) . '</p>';
         }
 
         return ics_render_table( $data );
@@ -35,19 +39,31 @@ if ( ! function_exists( 'ics_fetch_cookie_data' ) ) {
         $key    = 'ics_ct_' . md5( $domain );
         $cached = get_transient( $key );
         if ( $cached !== false ) return $cached;
+        // A recent failure: don't make every page view wait for the API again.
+        if ( get_transient( 'ics_ct_fail_' . md5( $domain ) ) ) {
+            return new WP_Error( 'ics_recent_failure', 'Cookie data failed to load recently' );
+        }
 
         $response = wp_remote_get(
             'https://www.intastellarconsents.com/api/cookie-banner?domain=' . urlencode( $domain ),
-            [ 'timeout' => 20, 'sslverify' => true ]
+            [ 'timeout' => 8, 'sslverify' => true ]
         );
 
-        if ( is_wp_error( $response ) ) return $response;
-
-        $code = wp_remote_retrieve_response_code( $response );
-        if ( $code !== 200 ) return new WP_Error( 'ics_http_error', 'HTTP ' . $code );
-
-        $data = json_decode( wp_remote_retrieve_body( $response ), true );
-        if ( ! $data ) return new WP_Error( 'ics_parse_error', 'Could not parse API response' );
+        $error = null;
+        if ( is_wp_error( $response ) ) {
+            $error = $response;
+        } elseif ( wp_remote_retrieve_response_code( $response ) !== 200 ) {
+            $error = new WP_Error( 'ics_http_error', 'HTTP ' . wp_remote_retrieve_response_code( $response ) );
+        } else {
+            $data = json_decode( wp_remote_retrieve_body( $response ), true );
+            if ( ! is_array( $data ) ) {
+                $error = new WP_Error( 'ics_parse_error', 'Could not parse API response' );
+            }
+        }
+        if ( $error ) {
+            set_transient( 'ics_ct_fail_' . md5( $domain ), 1, 5 * MINUTE_IN_SECONDS );
+            return $error;
+        }
 
         // Cache for 2 hours — matches the scan cadence
         set_transient( $key, $data, 2 * HOUR_IN_SECONDS );
@@ -59,6 +75,7 @@ if ( ! function_exists( 'ics_fetch_cookie_data' ) ) {
 if ( ! function_exists( 'ics_clear_cookie_cache' ) ) {
     function ics_clear_cookie_cache( $domain ) {
         delete_transient( 'ics_ct_' . md5( $domain ) );
+        delete_transient( 'ics_ct_fail_' . md5( $domain ) );
     }
 }
 
